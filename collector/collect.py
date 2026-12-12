@@ -286,7 +286,7 @@ def private_view(c, pub, cohort, priv, today):
     return {"code": c["code"], "nick": c["nick"], "goal": goal, "weekly": weekly, "stage": stage[1], "support": stage[2],
             "region": priv.get("region", ""), "weeks": weeks, "deposit": deposit, "missed": missed, "deducted": deducted,
             "remaining": deposit - deducted, "perfect": missed == 0,
-            "rounds": missions.rounds(MISSIONS_CFG, cohort, weeks, pub["items"], c, priv, today.isoformat()),
+            "rounds": missions.rounds(MISSIONS_CFG, cohort, weeks, pub["items"], {**c, "nick": c["nick"]}, priv, today.isoformat()),
             "updated": now().strftime("%Y-%m-%d %H:%M")}
 
 
@@ -336,7 +336,9 @@ def main(only=None):
             pw = (priv.get("password") or "").strip()
             target = SECURE / f"{c['code']}.enc"
             if pw:
-                target.write_text(json.dumps(secure.lock(v, pw)), encoding="utf-8")
+                mine = {**v, "rounds": missions.crew_copy(v["rounds"])}
+                mine.pop("region", None)
+                target.write_text(json.dumps(secure.lock(mine, pw)), encoding="utf-8")
             elif target.exists():
                 target.unlink()
             v["hasPassword"] = bool(pw)

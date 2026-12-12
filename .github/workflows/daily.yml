@@ -5,7 +5,8 @@ name: 매일 러닝 기록 집계
 
 on:
   schedule:
-    - cron: "30 14 * * *"   # UTC 14:30 = 한국 23:30
+    - cron: "30 14 * * *"   # UTC 14:30 = 한국 23:30 (매일)
+    - cron: "0 21 * * 0"    # UTC 일 21:00 = 한국 월요일 06:00 — 일요일 밤 글까지 반영해 회차 피드백 초안을 아침에 준비
   workflow_dispatch:
 
 permissions:

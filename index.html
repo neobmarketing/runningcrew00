@@ -249,15 +249,15 @@ function weekBoxes(c, r){
     </details>`;}).join("");
 }
 const ruleOf = id => RULES.find(x => x.id === id);
-function missionBlock(rd){
-  const m = rd.mission;
-  const res = !m ? "" : m.result === "반영" ? '<span class="pill ok">반영</span>' : m.result === "미반영" ? '<span class="pill no">미반영</span>'
-    : `<span class="pill soft">${esc(m.result||"")}</span>`;
-  const r = m && m.rule ? ruleOf(m.rule) : null;
-  const val = r && m.level != null ? ` · 기준 ${m.level}${r.unit}${r.lower?" 이하":" 이상"}${m.value!=null?` · 결과 ${m.value}${r.unit}`:""}` : "";
-  return `${m ? `<div class="mission"><b>${rd.round}회차 미션</b> ${res}${m.retry?' <span class="pill soft">한 단계 쉽게 재도전</span>':""}${m.by==="진행자"?' <span class="pill soft">진행자 지정</span>':""}<br>${esc(m.text)}<div class="na">${md(rd.start)}~${md(rd.end)} 콘텐츠로 판정${val}</div></div>` : ""}
-    ${rd.feedback ? `<div class="fb"><b>코치 피드백</b>\n${esc(rd.feedback)}</div>` : ""}`;
+function missionCard(rd){
+  const m = rd.mission; if (!m) return "";
+  const res = m.result === "반영" ? '<span class="pill ok">반영</span>' : m.result === "미반영" ? '<span class="pill no">미반영</span>' : `<span class="pill soft">${esc(m.result||"")}</span>`;
+  const r = m.rule ? ruleOf(m.rule) : null;
+  const val = r && m.level != null ? ` · 기준 ${m.level}${r.unit}${r.lower?" 이하":" 이상"}${m.value!=null?` · 지금 ${m.value}${r.unit}`:""}` : "";
+  return `<div class="mission"><b>${rd.round}회차 미션</b> ${res}${m.retry?' <span class="pill soft">한 단계 쉽게 재도전</span>':""}${m.by==="진행자"?' <span class="pill soft">코치 지정</span>':""}<br>${esc(m.text)}<div class="na">${md(rd.start)}~${md(rd.end)}에 올린 글·영상으로 판정${val}</div></div>`;
 }
+const fbBox = rd => rd.feedback ? `<div class="fb"><b>${rd.round}회차 코치 피드백</b>\n${esc(rd.feedback)}</div>` : "";
+const pendingBox = rd => `<div class="empty">${rd.round}회차 피드백과 다음 미션을 코치가 정리하고 있습니다.<br>회차가 끝난 주 월~화요일에 열립니다.</div>`;
 function checkTable(rd){
   return `<div class="scroll"><table><tr><th>점검 기준</th><th class="r">${rd.round}회차 값</th><th class="r">기준</th><th>결과</th></tr>
     ${rd.checks.map(k => `<tr><td>${esc(k.name)}<div class="why">${esc(k.check)}</div></td><td class="r">${k.value==null?"-":k.value+k.unit}</td>
@@ -272,8 +272,9 @@ function privateBlock(c, p){
   const rate = w && tot ? Math.round((Math.min(w.blog[0],w.blog[1]) + Math.min(w.yt[0],w.yt[1])) / tot * 100) : null;
   const done = p.weeks.filter(x => x.state === "done"), total = done.reduce((s,x)=>s+x.blog[1]+x.yt[1],0);
   const totalRate = total ? Math.round(done.reduce((s,x)=>s+Math.min(x.blog[0],x.blog[1])+Math.min(x.yt[0],x.yt[1]),0) / total * 100) : null;
-  const curRound = p.rounds.find(r => r.state === "now") || p.rounds.filter(r => r.state === "done").slice(-1)[0];
-  const lastDone = p.rounds.filter(r => r.state === "done").slice(-1)[0];
+  const doneR = p.rounds.filter(r => r.state === "done"), lastDone = doneR.at(-1), curRound = p.rounds.find(r => r.state === "now");
+  const coach = [curRound ? missionCard(curRound) : (lastDone && !lastDone.pending ? missionCard(lastDone) : ""),
+                 lastDone ? (lastDone.pending ? pendingBox(lastDone) : fbBox(lastDone)) : ""].join("");
   const goalTxt = [p.goal.blog!=null&&`블로그 ${p.goal.blog}`, p.goal.yt!=null&&`유튜브 ${p.goal.yt}`].filter(Boolean).join(" · ");
   return `<div class="mine"><h3><span>🔓 ${esc(p.nick)}님의 러닝 기록 <small class="na">${esc(p.stage)} 단계 · 주 ${p.weekly}개 (${goalTxt})</small></span>
       <button class="btn light" onclick="relock('${c.code}')">잠그기</button></h3>
@@ -289,8 +290,8 @@ function privateBlock(c, p){
     <div class="row two">
       <div class="card"><h3>주차별 달성 <small>목표 대비</small></h3><div class="chart"><canvas id="cMine"></canvas></div></div>
       <div class="card"><h3>업그레이드 미션 · 코치 피드백 <small>2주마다</small></h3>
-        ${curRound && (curRound.mission || curRound.feedback) ? missionBlock(curRound) : `<div class="empty">첫 미션과 피드백은 1회차(1~2주차)가 끝난 다음 월요일에 나옵니다.</div>`}
-        ${p.rounds.filter(r => r !== curRound && (r.mission || r.feedback) && r.state !== "later").reverse().map(r => `<details class="wk"><summary><span>${r.round}회차 <small>${md(r.start)}~${md(r.end)}</small></span></summary><div class="in">${missionBlock(r)}</div></details>`).join("")}
+        ${coach || `<div class="empty">첫 피드백과 미션은 1회차(1~2주차)가 끝난 주 월~화요일에 나옵니다.</div>`}
+        ${doneR.slice(0, -1).reverse().map(r => `<details class="wk"><summary><span>${r.round}회차 지난 기록 <small>${md(r.start)}~${md(r.end)}</small></span></summary><div class="in">${missionCard(r)}${fbBox(r)}</div></details>`).join("")}
       </div>
     </div>
     ${lastDone ? `<div class="card"><h3>${lastDone.round}회차 점검표 <small>${md(lastDone.start)}~${md(lastDone.end)} · 다음 미션은 미달 항목 중 위에서부터 정해집니다</small></h3>${checkTable(lastDone)}</div>` : ""}
@@ -375,7 +376,7 @@ async function autoOpen(){
 /* ───────── 운영진 화면 ───────── */
 const repoGuess = () => location.hostname.endsWith("github.io") ? `${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}` : "";
 const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e) { return ""; } };
-let EDIT = null, SEL = null;   // 편집 중인 {crews(공개 명단), store(비공개)}
+let EDIT = null, SEL = null; const DRAFTS = {};   // 편집 중인 {crews(공개 명단), store(비공개)}
 const P = code => (EDIT.store.crews[code] = EDIT.store.crews[code] || {});
 const FB = (code, rd) => { const p = P(code); p.feedback = p.feedback || {}; return (p.feedback[rd] = p.feedback[rd] || {}); };
 const cleanBlog = s => s.trim().replace(/.*blog\.naver\.com\//, "").replace(/[/?#].*/, "");
@@ -398,12 +399,13 @@ function drawAdmin(){
   v.innerHTML = `
     <p class="note">운영진 화면 · 아래 계산은 ${esc(ADMIN.state?.updated || "-")} 집계 기준입니다. 고친 내용은 <b>저장</b>을 눌러야 반영되고, 저장하면 집계가 바로 한 번 더 돌아 2~3분 뒤 크루 화면에 나옵니다.</p>
     <div class="card" style="margin-bottom:16px"><h3>전체 크루 현황 <small>운영진만 보는 표</small></h3>
-      <div class="scroll"><table><tr><th>크루</th><th>단계·주간 목표</th><th class="r">이번 주</th><th class="r">누적 미달성</th><th class="r">남은 보증금</th><th>100%</th><th>현재 미션</th><th>비밀번호</th></tr>
-      ${CREWS.map(k => { const s = S[k.code]; if (!s) return `<tr><td>${esc(k.nick)}</td><td colspan="7" class="na">다음 집계 후 표시</td></tr>`;
+      <div class="scroll"><table><tr><th>크루</th><th>단계·주간 목표</th><th class="r">이번 주</th><th class="r">누적 미달성</th><th class="r">남은 보증금</th><th>100%</th><th>현재 미션</th><th>피드백</th><th>비밀번호</th></tr>
+      ${CREWS.map(k => { const s = S[k.code]; if (!s) return `<tr><td>${esc(k.nick)}</td><td colspan="8" class="na">다음 집계 후 표시</td></tr>`;
         const w = s.weeks.find(x => x.state === "now"); const cur = s.rounds.find(r => r.state === "now");
         return `<tr><td class="nw"><a href="#admin" onclick="SEL='${k.code}';drawAdmin();return false">${esc(k.nick)}</a></td><td class="nw">${esc(s.stage)} · 주 ${s.weekly}개</td>
           <td class="r">${w ? `${w.blog[0]+w.yt[0]}/${w.blog[1]+w.yt[1]}` : "-"}</td><td class="r">${s.missed}개</td><td class="r">${won(s.remaining)}</td>
           <td>${s.perfect?'<span class="pill ok">유지</span>':'<span class="pill no">X</span>'}</td><td class="t">${cur?.mission ? esc(cur.mission.text) : '<span class="na">-</span>'}</td>
+          <td class="nw">${(() => { const ld = s.rounds.filter(r => r.state === "done").at(-1); const okNow = ld && (P(k.code).feedback || {})[ld.round]?.ok; return !ld ? '<span class="na">-</span>' : okNow ? `<span class="pill ok">${ld.round}회차 확정</span>` : `<span class="pill now">${ld.round}회차 확정 대기</span>`; })()}</td>
           <td>${s.hasPassword?'<span class="pill ok">설정됨</span>':'<span class="pill no">없음</span>'}</td></tr>`; }).join("")}
       </table></div></div>
 
@@ -427,13 +429,16 @@ function drawAdmin(){
         <div style="margin-top:10px"><button class="btn light" onclick="addCrew()">명단에 추가</button></div>
       </div>
       <div class="card"><h3>${c ? esc(c.nick) : ""} 피드백 · 미션 <small>끝난 회차마다</small></h3>
-        ${!c ? "" : rounds.length ? rounds.slice().reverse().map((r, idx) => { const fb = (pv.feedback || {})[r.round] || {};
+        ${!c ? "" : rounds.length ? rounds.slice().reverse().map((r, idx) => { const fb = FB(c.code, r.round); if (!fb.text && r.draft) fb.text = r.draft; DRAFTS[c.code + "-" + r.round] = r.draft || "";
           const nxt = st.rounds.find(x => x.round === r.round + 1);
           return `<details class="wk"${idx===0?" open":""}><summary><span>${r.round}회차 <small>${md(r.start)}~${md(r.end)}</small></span></summary><div class="in">
             ${r.mission ? `<div class="mission">이번 회차 미션: ${esc(r.mission.text)} <b>${esc(r.mission.result||"")}</b></div>` : ""}
             ${checkTable(r)}
-            <label class="f" style="margin-top:10px">코치 피드백 (크루 화면에 그대로 보입니다)
-              <textarea oninput="FB('${c.code}','${r.round}').text=this.value">${esc(fb.text||"")}</textarea></label>
+            <label class="f" style="margin-top:10px">코치 피드백 — 자동 초안입니다. 고친 뒤 아래 '확정'을 체크해야 크루에게 보입니다
+              <textarea id="fb-${c.code}-${r.round}" style="min-height:220px" oninput="FB('${c.code}','${r.round}').text=this.value">${esc(fb.text||"")}</textarea></label>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px">
+              <label style="font-size:14px"><input type="checkbox" ${fb.ok?"checked":""} onchange="FB('${c.code}','${r.round}').ok=this.checked"> 확정 — 크루에게 피드백과 다음 미션 공개</label>
+              <button class="btn light" onclick="const t=document.getElementById('fb-${c.code}-${r.round}');t.value=DRAFTS['${c.code}-${r.round}'];FB('${c.code}','${r.round}').text=t.value">자동 초안 다시 넣기</button></div>
             ${nxt ? `<label class="f" style="margin-top:8px">다음(${r.round+1}회차) 미션 — 자동 제안: ${nxt.mission && nxt.mission.by==="자동" ? esc(nxt.mission.text) : "없음(모두 통과)"}
               <input value="${esc(fb.mission||"")}" placeholder="비워 두면 자동 미션. 적으면 이 문구가 미션이 됩니다" oninput="FB('${c.code}','${r.round}').mission=this.value"></label>` : ""}
           </div></details>`; }).join("") : `<div class="empty">1회차(1~2주차)가 끝나면 여기에서 점검표를 보고 피드백을 쓰고, 다음 미션을 확인·수정합니다.</div>`}
