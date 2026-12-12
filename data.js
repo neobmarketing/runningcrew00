@@ -161,7 +161,7 @@ const DATA = {
      20410
     ]
    ],
-   "checked": "2026-12-12 18:58"
+   "checked": "2026-12-12 19:07"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -373,7 +373,7 @@ const DATA = {
      4729
     ]
    ],
-   "checked": "2026-12-12 18:58"
+   "checked": "2026-12-12 19:07"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -402,14 +402,14 @@ const DATA = {
      0
     ]
    ],
-   "checked": "2026-12-12 18:58"
+   "checked": "2026-12-12 19:07"
   }
  },
  "team": {
   "crews": 3,
   "posts": 26,
-  "rate": 50,
+  "rate": 60,
   "donated": 0
  },
- "updated": "2026-12-12 18:58"
+ "updated": "2026-12-12 19:07"
 };
