@@ -26,7 +26,7 @@ const CONFIG = {
   },
   {
    "code": "ef5609",
-   "nick": "AI 크루",
+   "nick": "곽*나",
    "blog": "activovida",
    "youtube": "@RealEstate-AI-Crew"
   }
