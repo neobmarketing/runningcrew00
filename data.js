@@ -15,7 +15,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 60
+     "views": 282
     },
     {
      "ch": "yt",
@@ -25,7 +25,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 6142
+     "views": 7559
     },
     {
      "ch": "yt",
@@ -35,7 +35,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 104
+     "views": 106
     },
     {
      "ch": "yt",
@@ -45,7 +45,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 238
+     "views": 241
     },
     {
      "ch": "yt",
@@ -55,7 +55,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 789
+     "views": 812
     },
     {
      "ch": "yt",
@@ -75,7 +75,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 264
+     "views": 289
     },
     {
      "ch": "yt",
@@ -85,7 +85,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3522
+     "views": 3548
     },
     {
      "ch": "yt",
@@ -95,7 +95,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1944
+     "views": 1977
     },
     {
      "ch": "yt",
@@ -105,7 +105,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3625
+     "views": 3659
     },
     {
      "ch": "yt",
@@ -115,7 +115,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3660
+     "views": 3721
     }
    ],
    "errors": [],
@@ -150,6 +150,10 @@ const DATA = {
     [
      "2026-12-12",
      4
+    ],
+    [
+     "2026-12-13",
+     0
     ]
    ],
    "history": [
@@ -159,15 +163,32 @@ const DATA = {
      61784,
      61000,
      20510
+    ],
+    [
+     "2026-12-13",
+     850,
+     61784,
+     61000,
+     22356
     ]
    ],
-   "checked": "2026-12-12 19:09"
+   "checked": "2026-12-13 00:36"
   },
   "229406": {
    "blogId": "budongsanis",
    "youtubeHandle": "@neob_zip",
    "channelId": "UC5YmzJesOc2Au2S3afzzj0A",
    "items": [
+    {
+     "ch": "yt",
+     "date": "2026-12-12 19:00",
+     "title": "📸 50·60대 제미나이 사용법, 내 사진으로 인생 화보 만들기 👗 | 제미나이 왕초보 ②",
+     "url": "https://www.youtube.com/shorts/S3DanXRSROM",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 22
+    },
     {
      "ch": "blog",
      "date": "2026-12-12 13:40",
@@ -190,7 +211,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 470
+     "views": 469
     },
     {
      "ch": "yt",
@@ -200,7 +221,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 17
+     "views": 18
     },
     {
      "ch": "blog",
@@ -224,7 +245,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1515
+     "views": 1546
     },
     {
      "ch": "blog",
@@ -248,7 +269,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 172
+     "views": 205
     },
     {
      "ch": "yt",
@@ -356,7 +377,7 @@ const DATA = {
     "blog": {
      "name": "부동산이즈 프랜차이즈",
      "neighbors": 4,
-     "visitorsTotal": 67
+     "visitorsTotal": 69
     },
     "yt": {
      "subs": 4,
@@ -371,9 +392,16 @@ const DATA = {
      67,
      4,
      4729
+    ],
+    [
+     "2026-12-13",
+     4,
+     69,
+     4,
+     4815
     ]
    ],
-   "checked": "2026-12-12 19:09"
+   "checked": "2026-12-13 00:36"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -400,16 +428,23 @@ const DATA = {
      121090,
      2,
      0
+    ],
+    [
+     "2026-12-13",
+     583,
+     121090,
+     2,
+     0
     ]
    ],
-   "checked": "2026-12-12 19:09"
+   "checked": "2026-12-13 00:36"
   }
  },
  "team": {
   "crews": 3,
-  "posts": 26,
+  "posts": 27,
   "rate": 68,
   "donated": 0
  },
- "updated": "2026-12-12 19:09"
+ "updated": "2026-12-13 00:36"
 };
