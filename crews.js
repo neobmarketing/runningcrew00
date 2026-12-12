@@ -20,7 +20,7 @@ const CONFIG = {
   },
   {
    "code": "229406",
-   "nick": "부동산이즈 법인",
+   "nick": "부동산이즈",
    "blog": "budongsanis",
    "youtube": "@neob_zip"
   },
