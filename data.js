@@ -15,7 +15,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 8
+     "views": 52
     },
     {
      "ch": "yt",
@@ -25,7 +25,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 6000
+     "views": 6064
     },
     {
      "ch": "yt",
@@ -35,7 +35,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 104
+     "views": 103
     },
     {
      "ch": "yt",
@@ -45,7 +45,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 238
+     "views": 239
     },
     {
      "ch": "yt",
@@ -55,7 +55,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 789
+     "views": 785
     },
     {
      "ch": "yt",
@@ -85,7 +85,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3522
+     "views": 3519
     },
     {
      "ch": "yt",
@@ -95,7 +95,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1944
+     "views": 1947
     },
     {
      "ch": "yt",
@@ -105,7 +105,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3625
+     "views": 3621
     },
     {
      "ch": "yt",
@@ -115,7 +115,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3660
+     "views": 3654
     }
    ],
    "errors": [],
@@ -158,10 +158,10 @@ const DATA = {
      850,
      61784,
      61000,
-     20316
+     20410
     ]
    ],
-   "checked": "2026-12-12 18:39"
+   "checked": "2026-12-12 18:58"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -373,7 +373,7 @@ const DATA = {
      4729
     ]
    ],
-   "checked": "2026-12-12 18:39"
+   "checked": "2026-12-12 18:58"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -402,7 +402,7 @@ const DATA = {
      0
     ]
    ],
-   "checked": "2026-12-12 18:39"
+   "checked": "2026-12-12 18:58"
   }
  },
  "team": {
@@ -411,5 +411,5 @@ const DATA = {
   "rate": 50,
   "donated": 0
  },
- "updated": "2026-12-12 18:39"
+ "updated": "2026-12-12 18:58"
 };
