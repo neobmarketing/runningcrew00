@@ -9,13 +9,23 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-12 18:30",
+     "title": "프리미엄 10억 한순간에 날아갑니다_ #중개실무 #부동산중개실무 #네오비",
+     "url": "https://www.youtube.com/shorts/eRN-uM2OFOg",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 8
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-11 18:30",
      "title": "7,118명만 살아남은 37회 공인중개사 시험, 살아남는 중개사는 따로 있습니다_ #중개실무 #부동산중개실무 #네오비",
      "url": "https://www.youtube.com/watch?v=0exAdx1kngo",
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 5905
+     "views": 6000
     },
     {
      "ch": "yt",
@@ -45,7 +55,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 775
+     "views": 789
     },
     {
      "ch": "yt",
@@ -113,7 +123,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비, 행복한 중개업으로 해피머니 만들기",
      "neighbors": 850,
-     "visitorsTotal": 61782
+     "visitorsTotal": 61784
     },
     "yt": {
      "subs": 61000,
@@ -139,19 +149,19 @@ const DATA = {
     ],
     [
      "2026-12-12",
-     2
+     4
     ]
    ],
    "history": [
     [
      "2026-12-12",
      850,
-     61782,
+     61784,
      61000,
-     20199
+     20316
     ]
    ],
-   "checked": "2026-12-12 18:15"
+   "checked": "2026-12-12 18:39"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -214,7 +224,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1500
+     "views": 1515
     },
     {
      "ch": "blog",
@@ -346,7 +356,7 @@ const DATA = {
     "blog": {
      "name": "부동산이즈 프랜차이즈",
      "neighbors": 4,
-     "visitorsTotal": 65
+     "visitorsTotal": 67
     },
     "yt": {
      "subs": 4,
@@ -358,12 +368,12 @@ const DATA = {
     [
      "2026-12-12",
      4,
-     65,
+     67,
      4,
-     4714
+     4729
     ]
    ],
-   "checked": "2026-12-12 18:15"
+   "checked": "2026-12-12 18:39"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -392,12 +402,14 @@ const DATA = {
      0
     ]
    ],
-   "checked": "2026-12-12 18:15"
+   "checked": "2026-12-12 18:39"
   }
  },
  "team": {
   "crews": 3,
-  "posts": 25
+  "posts": 26,
+  "rate": 50,
+  "donated": 0
  },
- "updated": "2026-12-12 18:15"
+ "updated": "2026-12-12 18:39"
 };
