@@ -1,0 +1,52 @@
+# 매일 23:30(한국) 크루 발행 집계 → 공개 숫자(data.js)와 잠금 파일(secure/)을 commit → GitHub Pages 보드가 자동 반영
+# 관리자 화면에서 저장하면 이 작업이 바로 한 번 더 돈다. Actions 탭 'Run workflow' 버튼으로 직접 돌릴 수도 있다.
+# 필요한 열쇠: Settings > Secrets and variables > Actions > ADMIN_PASSWORD (관리자 화면 비밀번호와 같은 값)
+name: 매일 러닝 기록 집계
+
+on:
+  schedule:
+    - cron: "30 14 * * *"   # UTC 14:30 = 한국 23:30
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 잠금 도구 설치
+        run: pip install --quiet cryptography
+
+      - name: 크루 발행 집계
+        id: collect
+        continue-on-error: true
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: python collector/collect.py
+
+      - name: 바뀐 기록 올리기
+        run: |
+          git config user.name "runningcrew-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data.js secure
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "러닝 기록 자동 집계 $(TZ=Asia/Seoul date '+%m/%d %H:%M')"
+          git pull --rebase -q && git push
+
+      - name: 수집 못 한 채널이 있으면 알림
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo "::error::일부 크루 채널을 못 읽었습니다. 위 '크루 발행 집계' 기록과 보드의 노란 안내를 보세요 (나머지 크루는 갱신됨)."
+          exit 1

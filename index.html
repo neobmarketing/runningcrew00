@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>네오비 AI 러닝크루 보드</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<!-- 숫자 파일은 열 때마다 새로 받기 (GitHub Pages가 10분간 옛 파일을 보여 주는 것 방지) -->
+<script>const T = Date.now(); document.write(`<script src="crews.js?t=${T}"><\/script><script src="missions.js?t=${T}"><\/script><script src="data.js?t=${T}"><\/script>`);</script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --mute:#6b7685; --line:#e4e7ec; --accent:#d7263d; --good:#16a34a; --warn:#d97706; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Malgun Gothic",-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#111; color:#fff; padding:20px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  h1 { font-size:20px; margin:0; letter-spacing:-.2px; }
+  .sub { color:#b8bec8; font-size:13px; margin-top:4px; }
+  .dday { background:var(--accent); color:#fff; font-weight:700; padding:8px 14px; border-radius:20px; font-size:14px; white-space:nowrap; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 60px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .tabs button { border:1px solid var(--line); background:#fff; padding:8px 16px; border-radius:20px; font-size:14px; cursor:pointer; font-family:inherit; color:var(--ink); white-space:nowrap; }
+  .tabs button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .tabs button .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-left:6px; vertical-align:middle; }
+  .row { display:grid; gap:16px; margin-bottom:16px; }
+  .kpis { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+  .two { grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr)); }
+  .chs { grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); }
+  .row > * { min-width:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .card h3 { margin:0 0 12px; font-size:15px; }
+  .card h3 small { color:var(--mute); font-weight:400; font-size:12px; margin-left:6px; }
+  .kpi .label { color:var(--mute); font-size:13px; }
+  .kpi .num { font-size:26px; font-weight:700; margin:6px 0 2px; }
+  .kpi .num small { font-size:15px; color:var(--mute); font-weight:400; }
+  .na { color:var(--mute); font-size:12px; } .up { color:var(--good); font-size:12px; } .down { color:var(--accent); font-size:12px; }
+  .chart { position:relative; height:260px; }
+  .empty { color:var(--mute); font-size:13px; text-align:center; padding:36px 10px; border:1px dashed var(--line); border-radius:10px; line-height:1.6; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { text-align:left; padding:8px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; font-size:13px; white-space:nowrap; }
+  td.r, th.r { text-align:right; white-space:nowrap; } td.nw { white-space:nowrap; }
+  .scroll { overflow-x:auto; }
+  .scroll table { min-width:620px; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:10px; font-size:12px; color:#fff; white-space:nowrap; background:#9aa3af; }
+  .pill.ok { background:var(--good); } .pill.no { background:var(--accent); } .pill.now { background:var(--warn); } .pill.soft { background:#eef0f3; color:#4b5563; }
+  .chhead { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+  .chhead b { font-size:16px; }
+  .mstats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 12px; margin:10px 0 0; }
+  .mstats div { font-size:12px; color:var(--mute); } .mstats b { display:block; font-size:17px; color:var(--ink); }
+  details.wk { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; }
+  details.wk > summary { cursor:pointer; padding:10px 14px; display:flex; justify-content:space-between; gap:10px; font-weight:600; font-size:14px; list-style:none; }
+  details.wk > summary::-webkit-details-marker { display:none; }
+  details.wk > summary::before { content:"▸"; color:var(--mute); margin-right:6px; }
+  details.wk[open] > summary::before { content:"▾"; }
+  details.wk > summary > span:first-child { flex:1; } details.wk > summary small { color:var(--mute); font-weight:400; margin-left:6px; }
+  details.wk > .scroll, details.wk > .in { padding:0 14px 10px; }
+  .t a { color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); }
+  .why { color:var(--mute); font-size:12px; }
+  a { color:#2f5bea; }
+  .note { color:var(--mute); font-size:13px; line-height:1.6; margin:0 0 16px; }
+  .alert { background:#fdf3e1; color:#7a5212; border-radius:10px; padding:10px 14px; margin-bottom:16px; font-size:14px; line-height:1.6; }
+  .lock { border:1px solid #f3c7cd; background:#fff7f8; border-radius:12px; padding:16px 20px; margin-bottom:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .lock b { flex:1 1 220px; font-size:15px; } .lock .na { flex-basis:100%; }
+  input, textarea, select { font-family:inherit; font-size:14px; border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:#fff; color:var(--ink); }
+  textarea { width:100%; min-height:70px; resize:vertical; }
+  button.btn { font-family:inherit; font-size:14px; border:0; border-radius:8px; padding:9px 16px; background:var(--ink); color:#fff; cursor:pointer; white-space:nowrap; }
+  button.btn.light { background:#eef0f3; color:var(--ink); } button.btn.red { background:var(--accent); }
+  .mine { border:2px solid var(--ink); border-radius:14px; padding:16px; margin-bottom:16px; background:#fff; }
+  .mine > h3 { margin:0 0 12px; font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .mission { border-left:4px solid var(--accent); background:#fff7f8; padding:10px 14px; border-radius:0 10px 10px 0; margin:6px 0 10px; font-size:14px; line-height:1.6; }
+  .fb { background:#f4f6ff; border-radius:10px; padding:10px 14px; font-size:14px; line-height:1.6; white-space:pre-wrap; margin:6px 0; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  label.f { display:block; font-size:12px; color:var(--mute); } label.f input, label.f select, label.f textarea { width:100%; margin-top:4px; }
+  .msg { font-size:13px; margin-top:8px; } .msg.err { color:var(--accent); } .msg.ok { color:var(--good); }
+  footer { color:var(--mute); font-size:12px; text-align:center; padding:20px; line-height:1.7; }
+  @media (max-width:520px) { header { padding:16px; } h1 { font-size:18px; } .kpi .num { font-size:22px; } .card { padding:16px; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>네오비 AI 러닝크루 보드</h1>
+    <div class="sub"><span id="cohort"></span> · AI로 배우고, 매주 발행하고, 함께 성장하는 공인중개사들 | 마지막 집계: <span id="updated"></span></div>
+  </div>
+  <div class="dday" id="dday"></div>
+</header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+</main>
+<footer>등록한 블로그·유튜브 채널의 공개 글·영상을 매일 밤 11시 30분 무렵 자동으로 집계합니다.<br>
+  목표·달성률·보증금·미션·피드백은 크루 본인 비밀번호로만 열립니다. · <a href="#admin" onclick="go('admin');return false">운영진</a></footer>
+
+<script>
+const CREWS = CONFIG.crews, CO = CONFIG.cohort, PUB = DATA.crews, RULES = MISSIONS.rules;
+const PALETTE = ["#2f5bea","#d7263d","#16a34a","#d97706","#7c3aed","#0891b2","#db2777","#4b5563","#65a30d","#ea580c"];
+const COLOR = Object.fromEntries(CREWS.map((c,i)=>[c.code, PALETTE[i % PALETTE.length]]));
+let tab = "all", charts = [];
+const MINE = {};          // 풀린 크루 화면 {code: view}
+let ADMIN = null;         // {pw, store, state}
+
+/* ───────── 공통 ───────── */
+const fmt = n => n==null ? "-" : Number(n).toLocaleString("ko-KR");
+const won = n => { n = n||0; return n >= 10000 && n % 1000 === 0 ? `${(n/10000).toLocaleString("ko-KR")}만 원` : fmt(n) + "원"; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md = s => `${+s.slice(5,7)}/${+s.slice(8,10)}`;
+const has = (c, ch) => ch === "blog" ? !!c.blog : !!c.youtube;
+const okItems = r => r.items.filter(i => i.ok);
+const gain7 = (r, i) => {
+  const h = (r.history||[]).filter(x => x[i] != null); if (h.length < 2) return null;
+  const last = h[h.length-1], d0 = new Date(last[0]); d0.setDate(d0.getDate()-7);
+  const base = h.find(x => new Date(x[0]) >= d0) || h[0]; return base === last ? null : last[i] - base[i];
+};
+const gainTxt = g => g==null ? `<div class="na">기록이 쌓이면 7일 변화 표시</div>` : g >= 0 ? `<div class="up">7일 +${fmt(g)}</div>` : `<div class="down">7일 ${fmt(g)}</div>`;
+const kpi = (label, num, sub) => `<div class="card kpi"><div class="label">${label}</div><div class="num">${num}</div>${sub||""}</div>`;
+// 주차 (공개 정보만으로: 기수 시작일 기준 7일씩)
+function weeksPublic(r){
+  const out = [], s = new Date(CO.start + "T00:00:00"), today = new Date(); today.setHours(0,0,0,0);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  for (let w = 0; w < CO.weeks; w++) {
+    const a = new Date(s); a.setDate(s.getDate() + 7*w); const b = new Date(a); b.setDate(a.getDate() + 6);
+    const st = iso(a), en = iso(b), state = b < today ? "done" : a <= today ? "now" : "later";
+    const its = r.items.filter(i => i.ok && i.date.slice(0,10) >= st && i.date.slice(0,10) <= en);
+    out.push({week:w+1, start:st, end:en, state, blog:its.filter(i=>i.ch==="blog").length, yt:its.filter(i=>i.ch==="yt").length});
+  }
+  return out;
+}
+
+/* ───────── 잠금 (collector/secure.py 와 같은 방식: PBKDF2-SHA256 → AES-GCM) ───────── */
+const b64 = { to: u8 => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); },
+              from: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
+async function keyOf(pw, salt, it){
+  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:it, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function unlock(box, pw){
+  const key = await keyOf(pw, b64.from(box.salt), box.it);
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64.from(box.iv)}, key, b64.from(box.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function lock(obj, pw){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), it = 200000;
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv}, await keyOf(pw, salt, it), new TextEncoder().encode(JSON.stringify(obj))));
+  return {v:1, it, salt:b64.to(salt), iv:b64.to(iv), ct:b64.to(ct)};
+}
+async function fetchBox(name){
+  const r = await fetch(`secure/${name}.enc?t=${Date.now()}`);
+  if (!r.ok) throw new Error(r.status === 404 ? "nofile" : "net");
+  return r.json();
+}
+
+function header(){
+  document.getElementById("cohort").textContent = CO.name;
+  document.getElementById("updated").textContent = DATA.updated || "-";
+  const start = new Date(CO.start + "T00:00:00"), today = new Date(); today.setHours(0,0,0,0);
+  const d = Math.floor((today - start) / 864e5), wk = Math.floor(d / 7) + 1;
+  document.getElementById("dday").textContent = d < 0 ? `출발 D${d}` : wk <= CO.weeks ? `${wk}주차 · D+${d}` : `완주 (${CO.weeks}주)`;
+}
+function renderTabs(){
+  const t = [["all","종합"], ...CREWS.map(c => [c.code, c.nick])];
+  if (tab === "admin") t.push(["admin","운영진"]);
+  document.getElementById("tabs").innerHTML = t.map(([k,n]) =>
+    `<button class="${k===tab?"on":""}" onclick="go('${k}')">${esc(n)}${k!=="all"&&k!=="admin"?`<span class="dot" style="background:${COLOR[k]}"></span>`:""}${MINE[k]?" 🔓":""}</button>`).join("");
+}
+function go(k){ tab = k; history.replaceState(null, "", "#"+k); draw(); scrollTo(0,0); }
+function chart(id, cfg){
+  const el = document.getElementById(id); if (!el || !window.Chart) return;
+  cfg.data.datasets.forEach(d => { if ((d.type||cfg.type) === "bar") d.maxBarThickness = 56; });
+  cfg.options = Object.assign({responsive:true, maintainAspectRatio:false, plugins:{legend:{position:"bottom", labels:{boxWidth:12, font:{size:12}}}},
+    scales:{y:{beginAtZero:true, ticks:{precision:0}}}}, cfg.options||{});
+  charts.push(new Chart(el, cfg));
+}
+const alerts = list => list.length ? `<div class="alert">수집 확인 필요 — ${list.map(esc).join("<br>")}</div>` : "";
+
+/* ───────── 종합 (공개 정보만) ───────── */
+function drawAll(){
+  const v = document.getElementById("view");
+  const rows = CREWS.map(c => ({c, r: PUB[c.code]})).filter(x => x.r);
+  const tm = DATA.team || {};
+  const posts = rows.reduce((s,x) => s + okItems(x.r).length, 0);
+  const views = rows.reduce((s,x) => s + x.r.items.filter(i=>i.ch==="yt").reduce((a,i)=>a+(i.views||0),0), 0);
+  const likes = rows.reduce((s,x) => s + x.r.items.filter(i=>i.ch==="blog").reduce((a,i)=>a+(i.likes||0)+(i.comments||0),0), 0);
+  const wk = rows.length ? weeksPublic(rows[0].r).filter(w => w.state !== "later") : [];
+  const nowW = wk.find(w => w.state === "now");
+  const feed = rows.flatMap(({c,r}) => r.items.map(i => ({...i, crew:c}))).sort((a,b) => a.date < b.date ? 1 : -1).slice(0, 12);
+  const errs = rows.flatMap(({c,r}) => r.errors.map(e => `${c.nick}: ${e}`));
+  const thisWeek = rows.reduce((s,x)=>{ const w = weeksPublic(x.r).find(y=>y.state==="now"); return s + (w ? w.blog + w.yt : 0); }, 0);
+
+  v.innerHTML = `
+    <p class="note">${esc(CO.name)} · ${md(CO.start)} 출발 ${CO.weeks}주 과정 · 크루 ${rows.length}명. 크루 이름을 누르면 그 크루의 글·영상이 보이고, 본인 비밀번호를 넣으면 내 목표·달성률·보증금·미션·피드백이 열립니다.</p>
+    ${alerts(errs)}
+    <div class="row kpis">
+      ${kpi("크루 전체 이번 주 달성률", tm.rate==null ? "-" : `${tm.rate}<small>%</small>`, `<div class="na">크루 전체 목표 합계 대비</div>`)}
+      ${kpi("기수 인정 발행", fmt(posts), `<div class="na">블로그·유튜브 합계</div>`)}
+      ${kpi("이번 주 발행", fmt(thisWeek), `<div class="na">${nowW ? `${md(nowW.start)}~${md(nowW.end)}` : ""}</div>`)}
+      ${kpi("영상 조회 합계", fmt(views), `<div class="na">기수 기간 영상</div>`)}
+      ${kpi("블로그 공감·댓글", fmt(likes), `<div class="na">기수 기간 글</div>`)}
+      ${kpi("크루 기부 적립", tm.donated==null ? "-" : won(tm.donated), `<div class="na">미달성 1개당 5,000원 · 전체 합계</div>`)}
+    </div>
+    <div class="row two">
+      <div class="card"><h3>주차별 인정 발행 <small>크루별 · 블로그+유튜브</small></h3>
+        ${wk.length ? `<div class="chart"><canvas id="cWeek"></canvas></div>` : `<div class="empty">출발하면 주차별 막대가 쌓입니다.</div>`}</div>
+      <div class="card"><h3>기수 누적 발행 <small>크루별 · 날짜순</small></h3>
+        ${posts ? `<div class="chart"><canvas id="cCum"></canvas></div>` : `<div class="empty">첫 발행부터 선이 그려집니다.</div>`}</div>
+    </div>
+    <div class="row chs">${rows.map(({c,r}) => {
+      const w = weeksPublic(r).find(x => x.state === "now") || {blog:0, yt:0};
+      const yv = r.items.filter(i=>i.ch==="yt").reduce((a,i)=>a+(i.views||0),0);
+      return `<div class="card" style="cursor:pointer;border-top:3px solid ${COLOR[c.code]}" onclick="go('${c.code}')">
+        <div class="chhead"><b>${esc(c.nick)}</b><span class="pill soft">이번 주 ${w.blog + w.yt}개</span></div>
+        <div class="na">${[has(c,"blog")&&`블로그 ${w.blog}개`, has(c,"yt")&&`유튜브 ${w.yt}개`].filter(Boolean).join(" · ")} 발행</div>
+        <div class="mstats"><div>기수 발행<b>${okItems(r).length}</b></div>
+          <div>${has(c,"blog")?"블로그 이웃":"-"}<b>${has(c,"blog")?fmt(r.stats?.blog?.neighbors):"-"}</b></div>
+          <div>${has(c,"yt")?"영상 조회":"-"}<b>${has(c,"yt")?fmt(yv):"-"}</b></div></div>
+      </div>`;}).join("")}</div>
+    <div class="card"><h3>최근 발행 <small>전체 크루 최신 12개</small></h3>
+      ${feed.length ? `<div class="scroll"><table><tr><th>날짜</th><th>크루</th><th>제목</th><th>채널</th><th class="r">반응</th></tr>
+        ${feed.map(i => `<tr><td class="nw">${md(i.date)} ${i.date.slice(11)}</td><td class="nw"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${COLOR[i.crew.code]};margin-right:5px"></span>${esc(i.crew.nick)}</td>
+          <td class="t"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></td>
+          <td class="nw">${i.ch==="blog"?"블로그":esc(i.kind||"유튜브")}</td>
+          <td class="r">${i.ch==="blog"?`공감 ${fmt(i.likes)} · 댓글 ${fmt(i.comments)}`:`조회 ${fmt(i.views)}`}</td></tr>`).join("")}
+        </table></div>` : `<div class="empty">기수 기간에 올라온 글·영상이 아직 없습니다.</div>`}
+    </div>`;
+
+  if (wk.length) chart("cWeek", {type:"bar", data:{labels: wk.map(w => `${w.week}주차`),
+    datasets: rows.map(({c,r}) => { const W = weeksPublic(r); return {label:c.nick, backgroundColor:COLOR[c.code], borderRadius:4, data: wk.map(w0 => { const w = W.find(x => x.week === w0.week); return w ? w.blog + w.yt : 0; })}; })}});
+  if (posts) {
+    const days = [...new Set(rows.flatMap(x => okItems(x.r).map(i => i.date.slice(0,10))))].sort();
+    chart("cCum", {type:"line", data:{labels: days.map(md), datasets: rows.map(({c,r}) => ({label:c.nick, borderColor:COLOR[c.code], backgroundColor:COLOR[c.code], tension:.2, pointRadius:2,
+      data: days.map(d => okItems(r).filter(i => i.date.slice(0,10) <= d).length)}))}});
+  }
+}
+
+/* ───────── 크루 탭 ───────── */
+function weekBoxes(c, r){
+  const shown = weeksPublic(r).filter(w => w.state !== "later").slice().reverse();
+  if (!shown.length) return `<div class="empty">출발 전입니다.</div>`;
+  return shown.map((w, idx) => {
+    const its = r.items.filter(i => i.date.slice(0,10) >= w.start && i.date.slice(0,10) <= w.end);
+    const cnt = [has(c,"blog") && `블로그 ${w.blog}`, has(c,"yt") && `유튜브 ${w.yt}`].filter(Boolean).join(" · ");
+    return `<details class="wk"${idx===0?" open":""}><summary><span>${w.week}주차 <small>${md(w.start)}~${md(w.end)} · 인정 ${cnt}</small></span>${w.state==="now"?'<span class="pill now">진행 중</span>':""}</summary>
+      ${its.length ? `<div class="scroll"><table><tr><th>제목</th><th>게시일</th><th>채널</th><th class="r">분량</th><th class="r">반응</th><th>판정</th></tr>
+      ${its.map(i => `<tr><td class="t"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></td>
+        <td class="nw">${md(i.date)} ${i.date.slice(11)}</td><td class="nw">${i.ch==="blog"?"블로그":esc(i.kind||"유튜브")}</td>
+        <td class="r">${i.ch==="blog"&&i.chars!=null?`${fmt(i.chars)}자 · 사진 ${i.imgs}`:"-"}</td>
+        <td class="r">${i.ch==="blog"?`공감 ${fmt(i.likes)} · 댓글 ${fmt(i.comments)} · 공유 ${fmt(i.shares)}`:`조회 ${fmt(i.views)}`}</td>
+        <td>${i.ok?'<span class="pill ok">인정</span>':`<span class="pill no">미인정</span><div class="why">${esc(i.reason)}</div>`}</td></tr>`).join("")}
+      </table></div>` : `<div class="in na">이 주에 올라온 글·영상이 없습니다.</div>`}
+    </details>`;}).join("");
+}
+const ruleOf = id => RULES.find(x => x.id === id);
+function missionBlock(rd){
+  const m = rd.mission;
+  const res = !m ? "" : m.result === "반영" ? '<span class="pill ok">반영</span>' : m.result === "미반영" ? '<span class="pill no">미반영</span>'
+    : `<span class="pill soft">${esc(m.result||"")}</span>`;
+  const r = m && m.rule ? ruleOf(m.rule) : null;
+  const val = r && m.level != null ? ` · 기준 ${m.level}${r.unit}${r.lower?" 이하":" 이상"}${m.value!=null?` · 결과 ${m.value}${r.unit}`:""}` : "";
+  return `${m ? `<div class="mission"><b>${rd.round}회차 미션</b> ${res}${m.retry?' <span class="pill soft">한 단계 쉽게 재도전</span>':""}${m.by==="진행자"?' <span class="pill soft">진행자 지정</span>':""}<br>${esc(m.text)}<div class="na">${md(rd.start)}~${md(rd.end)} 콘텐츠로 판정${val}</div></div>` : ""}
+    ${rd.feedback ? `<div class="fb"><b>코치 피드백</b>\n${esc(rd.feedback)}</div>` : ""}`;
+}
+function checkTable(rd){
+  return `<div class="scroll"><table><tr><th>점검 기준</th><th class="r">${rd.round}회차 값</th><th class="r">기준</th><th>결과</th></tr>
+    ${rd.checks.map(k => `<tr><td>${esc(k.name)}<div class="why">${esc(k.check)}</div></td><td class="r">${k.value==null?"-":k.value+k.unit}</td>
+      <td class="r">${k.level}${k.unit}${ruleOf(k.id)?.lower?" 이하":" 이상"}</td>
+      <td>${k.pass==null?'<span class="na">해당 없음</span>':k.pass?'<span class="pill ok">통과</span>':'<span class="pill no">미달</span>'}</td></tr>`).join("")}</table></div>`;
+}
+function privateBlock(c, p){
+  const w = p.weeks.find(x => x.state === "now");
+  const now = ch => w ? `${w[ch][0]}<small> / ${w[ch][1]}</small>` : "-";
+  const left = ch => w ? (w[ch][0] >= w[ch][1] ? `<div class="up">이번 주 목표 달성</div>` : `<div class="na">${w[ch][1]-w[ch][0]}개 남음 · 일요일 23:59까지</div>`) : "";
+  const tot = w ? w.blog[1] + w.yt[1] : 0;
+  const rate = w && tot ? Math.round((Math.min(w.blog[0],w.blog[1]) + Math.min(w.yt[0],w.yt[1])) / tot * 100) : null;
+  const done = p.weeks.filter(x => x.state === "done"), total = done.reduce((s,x)=>s+x.blog[1]+x.yt[1],0);
+  const totalRate = total ? Math.round(done.reduce((s,x)=>s+Math.min(x.blog[0],x.blog[1])+Math.min(x.yt[0],x.yt[1]),0) / total * 100) : null;
+  const curRound = p.rounds.find(r => r.state === "now") || p.rounds.filter(r => r.state === "done").slice(-1)[0];
+  const lastDone = p.rounds.filter(r => r.state === "done").slice(-1)[0];
+  const goalTxt = [p.goal.blog!=null&&`블로그 ${p.goal.blog}`, p.goal.yt!=null&&`유튜브 ${p.goal.yt}`].filter(Boolean).join(" · ");
+  return `<div class="mine"><h3><span>🔓 ${esc(p.nick)}님의 러닝 기록 <small class="na">${esc(p.stage)} 단계 · 주 ${p.weekly}개 (${goalTxt})</small></span>
+      <button class="btn light" onclick="relock('${c.code}')">잠그기</button></h3>
+    <div class="row kpis">
+      ${p.goal.blog!=null ? kpi("이번 주 블로그", now("blog"), left("blog")) : ""}
+      ${p.goal.yt!=null ? kpi("이번 주 유튜브", now("yt"), left("yt")) : ""}
+      ${kpi("이번 주 달성률", rate==null?"-":`${rate}<small>%</small>`, `<div class="na">누적 ${totalRate==null?"-":totalRate+"%"} (끝난 주)</div>`)}
+      ${kpi("남은 보증금", won(p.remaining), `<div class="na">보증금 ${won(p.deposit)}</div>`)}
+      ${kpi("기부 적립", won(p.deducted), `<div class="na">미달성 ${p.missed}개 × 5,000원</div>`)}
+      ${kpi("완주 격려 지원금", p.perfect ? (p.support ? won(p.support) : "해당 없음") : "미지급",
+            `<div class="na">${p.perfect ? (p.support ? "100% 유지 중 · 종료 후 지급" : "기본 단계는 지원금 없음") : "미달성 주가 있음"}</div>`)}
+    </div>
+    <div class="row two">
+      <div class="card"><h3>주차별 달성 <small>목표 대비</small></h3><div class="chart"><canvas id="cMine"></canvas></div></div>
+      <div class="card"><h3>업그레이드 미션 · 코치 피드백 <small>2주마다</small></h3>
+        ${curRound && (curRound.mission || curRound.feedback) ? missionBlock(curRound) : `<div class="empty">첫 미션과 피드백은 1회차(1~2주차)가 끝난 다음 월요일에 나옵니다.</div>`}
+        ${p.rounds.filter(r => r !== curRound && (r.mission || r.feedback) && r.state !== "later").reverse().map(r => `<details class="wk"><summary><span>${r.round}회차 <small>${md(r.start)}~${md(r.end)}</small></span></summary><div class="in">${missionBlock(r)}</div></details>`).join("")}
+      </div>
+    </div>
+    ${lastDone ? `<div class="card"><h3>${lastDone.round}회차 점검표 <small>${md(lastDone.start)}~${md(lastDone.end)} · 다음 미션은 미달 항목 중 위에서부터 정해집니다</small></h3>${checkTable(lastDone)}</div>` : ""}
+  </div>`;
+}
+function drawCrew(code){
+  const v = document.getElementById("view"), c = CREWS.find(x => x.code === code), r = PUB[code];
+  if (!c || !r) { v.innerHTML = `<div class="empty">아직 집계 전인 크루입니다. 오늘 밤 집계 후 보입니다.</div>`; return; }
+  const p = MINE[code];
+  const links = [c.blog && `<a href="https://blog.naver.com/${esc(c.blog)}" target="_blank" rel="noopener">블로그 ${esc(c.blog)}</a>`,
+                 c.youtube && `<a href="https://www.youtube.com/${esc(c.youtube)}" target="_blank" rel="noopener">유튜브 ${esc(c.youtube)}</a>`].filter(Boolean).join(" · ");
+  const yv = r.items.filter(i=>i.ch==="yt").reduce((a,i)=>a+(i.views||0),0);
+  const react = r.items.filter(i=>i.ch==="blog").reduce((a,i)=>a+(i.likes||0)+(i.comments||0)+(i.shares||0),0);
+  const vis = (r.visitors||[]).slice(-30), vids = r.items.filter(i => i.ch==="yt").slice(0,12).reverse();
+  const W = weeksPublic(r).filter(x => x.state !== "later");
+
+  v.innerHTML = `
+    <p class="note"><b style="color:var(--ink)">${esc(c.nick)}</b> · ${links}</p>
+    ${alerts(r.errors)}
+    ${p ? privateBlock(c, p) : `<div class="lock"><b>🔒 내 목표·달성률·남은 보증금·미션·피드백 보기</b>
+        <input type="password" id="pw" placeholder="크루 비밀번호" autocomplete="current-password" onkeydown="if(event.key==='Enter')openMine('${code}')">
+        <button class="btn" onclick="openMine('${code}')">열기</button>
+        <div class="na" id="pwmsg">운영진에게 받은 비밀번호를 넣어 주세요. 이 브라우저 창을 닫으면 다시 잠깁니다.</div></div>`}
+    <div class="row kpis">
+      ${kpi("기수 인정 발행", fmt(okItems(r).length), `<div class="na">미인정 ${r.items.length - okItems(r).length}개</div>`)}
+      ${has(c,"blog") ? kpi("블로그 이웃", fmt(r.stats?.blog?.neighbors), gainTxt(gain7(r,1))) : ""}
+      ${has(c,"blog") ? kpi("블로그 누적 방문자", fmt(r.stats?.blog?.visitorsTotal), gainTxt(gain7(r,2))) : ""}
+      ${has(c,"blog") ? kpi("글 반응 합계", fmt(react), `<div class="na">기수 글 공감·댓글·공유</div>`) : ""}
+      ${has(c,"yt") ? kpi("유튜브 구독자", r.stats?.yt?.subsText ? esc(r.stats.yt.subsText) : "-", gainTxt(gain7(r,3))) : ""}
+      ${has(c,"yt") ? kpi("영상 조회 합계", fmt(yv), gainTxt(gain7(r,4))) : ""}
+    </div>
+    <div class="row two">
+      <div class="card"><h3>주차별 인정 발행 <small>채널별</small></h3>
+        ${W.length ? `<div class="chart"><canvas id="cW"></canvas></div>` : `<div class="empty">출발하면 쌓입니다.</div>`}</div>
+      ${has(c,"blog") ? `<div class="card"><h3>블로그 일별 방문자 <small>네이버 공개 카운터</small></h3>
+        ${vis.length ? `<div class="chart"><canvas id="cV"></canvas></div>` : `<div class="empty">방문자 기록이 쌓이면 그려집니다.</div>`}</div>` : ""}
+      ${has(c,"yt") ? `<div class="card"><h3>영상별 조회수 <small>기수 기간 최근 12개</small></h3>
+        ${vids.length ? `<div class="chart"><canvas id="cY"></canvas></div>` : `<div class="empty">기수 기간 영상이 올라오면 그려집니다.</div>`}</div>` : ""}
+    </div>
+    <div class="card"><h3>올린 글·영상 <small>${r.items.length}개 · 주차를 누르면 목록이 열립니다</small></h3>
+      ${weekBoxes(c, r)}
+      <div class="na" style="margin-top:8px;line-height:1.6">인정 기준 — 블로그: 전체공개, 1,000자 이상(공백 제외), 사진 1장 이상 · 유튜브: 공개 영상(쇼츠 포함). 목표 초과분은 다음 주로 넘어가지 않습니다. 공감·댓글·조회수는 매일 밤 새로 받습니다.</div>
+    </div>`;
+
+  if (W.length) {
+    const sets = [];
+    if (has(c,"blog")) sets.push({label:"블로그", data:W.map(x=>x.blog), backgroundColor:"#03a94d", borderRadius:4, stack:"s"});
+    if (has(c,"yt")) sets.push({label:"유튜브", data:W.map(x=>x.yt), backgroundColor:"#e03131", borderRadius:4, stack:"s"});
+    chart("cW", {type:"bar", data:{labels: W.map(x=>`${x.week}주차`), datasets: sets}, options:{scales:{x:{stacked:true}, y:{stacked:true, beginAtZero:true, ticks:{precision:0}}}}});
+  }
+  if (has(c,"blog") && vis.length) chart("cV", {type:"line", data:{labels: vis.map(x=>md(x[0])),
+    datasets:[{label:"방문자", data: vis.map(x=>x[1]), borderColor:"#03a94d", backgroundColor:"#03a94d", tension:.25}]}, options:{plugins:{legend:{display:false}}}});
+  if (has(c,"yt") && vids.length) chart("cY", {type:"bar", data:{labels: vids.map(i => md(i.date) + (i.kind==="쇼츠"?" 쇼츠":"")),
+    datasets:[{label:"조회수", data: vids.map(i=>i.views||0), backgroundColor:"#e03131", borderRadius:4}]},
+    options:{plugins:{legend:{display:false}, tooltip:{callbacks:{title: items => vids[items[0].dataIndex].title}}}}});
+  if (p) {
+    const PW = p.weeks.filter(x => x.state !== "later");
+    chart("cMine", {data:{labels: PW.map(x=>`${x.week}주차`), datasets:[
+      ...(p.goal.blog!=null ? [{type:"bar", label:"블로그", data:PW.map(x=>x.blog[0]), backgroundColor:"#03a94d", borderRadius:4, stack:"s", order:1}] : []),
+      ...(p.goal.yt!=null ? [{type:"bar", label:"유튜브", data:PW.map(x=>x.yt[0]), backgroundColor:"#e03131", borderRadius:4, stack:"s", order:1}] : []),
+      {type:"line", label:"주간 목표", data:PW.map(()=>p.weekly), borderColor:"#1c2430", showLine:false, pointRadius:34, pointHoverRadius:34, pointStyle:"line", pointBorderWidth:3, stack:"goal", order:0}]},
+      options:{scales:{x:{stacked:true}, y:{stacked:true, beginAtZero:true, ticks:{precision:0}}}}});
+  }
+}
+async function openMine(code){
+  const pw = document.getElementById("pw").value, msg = document.getElementById("pwmsg");
+  msg.textContent = "여는 중…";
+  try {
+    MINE[code] = await unlock(await fetchBox(code), pw);
+    try { sessionStorage.setItem("rc-" + code, pw); } catch(e) {}
+    draw();
+  } catch (e) {
+    msg.innerHTML = `<span style="color:var(--accent)">${e.message === "nofile" ? "아직 비밀번호가 정해지지 않았거나 오늘 밤 집계 전입니다. 운영진에게 알려 주세요." : "비밀번호가 맞지 않습니다."}</span>`;
+  }
+}
+function relock(code){ delete MINE[code]; try { sessionStorage.removeItem("rc-" + code); } catch(e) {} draw(); }
+async function autoOpen(){
+  for (const c of CREWS) { let pw = null; try { pw = sessionStorage.getItem("rc-" + c.code); } catch(e) {}
+    if (pw) { try { MINE[c.code] = await unlock(await fetchBox(c.code), pw); } catch(e) {} } }
+}
+
+/* ───────── 운영진 화면 ───────── */
+const repoGuess = () => location.hostname.endsWith("github.io") ? `${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}` : "";
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e) { return ""; } };
+let EDIT = null, SEL = null;   // 편집 중인 {crews(공개 명단), store(비공개)}
+const P = code => (EDIT.store.crews[code] = EDIT.store.crews[code] || {});
+const FB = (code, rd) => { const p = P(code); p.feedback = p.feedback || {}; return (p.feedback[rd] = p.feedback[rd] || {}); };
+const cleanBlog = s => s.trim().replace(/.*blog\.naver\.com\//, "").replace(/[/?#].*/, "");
+const cleanYt = s => { let v = s.trim().replace(/.*youtube\.com\//, "").replace(/[/?#].*/, ""); return v && !v.startsWith("@") ? "@" + v : v; };
+function drawAdmin(){
+  const v = document.getElementById("view");
+  if (!ADMIN) {
+    v.innerHTML = `<div class="card" style="max-width:460px"><h3>운영진 로그인</h3>
+      <p class="note">관리자 비밀번호로 전체 크루의 목표·보증금·미션을 보고, 피드백·목표·크루 비밀번호·크루 명단을 고칩니다.</p>
+      <input type="password" id="apw" style="width:100%" placeholder="관리자 비밀번호" onkeydown="if(event.key==='Enter')adminLogin()">
+      <div style="margin-top:10px"><button class="btn" onclick="adminLogin()">로그인</button></div><div class="msg" id="amsg"></div></div>`;
+    return;
+  }
+  const S = ADMIN.state?.crews || {};
+  if (!EDIT) EDIT = {crews: JSON.parse(JSON.stringify(CREWS)), store: JSON.parse(JSON.stringify(ADMIN.store))};
+  EDIT.store.crews = EDIT.store.crews || {};
+  if (!SEL || !EDIT.crews.some(c => c.code === SEL)) SEL = EDIT.crews[0]?.code || null;
+  const c = EDIT.crews.find(x => x.code === SEL), pv = c ? P(c.code) : null, st = c && S[c.code];
+  const rounds = st ? st.rounds.filter(r => r.state === "done") : [];
+  v.innerHTML = `
+    <p class="note">운영진 화면 · 아래 계산은 ${esc(ADMIN.state?.updated || "-")} 집계 기준입니다. 고친 내용은 <b>저장</b>을 눌러야 반영되고, 저장하면 집계가 바로 한 번 더 돌아 2~3분 뒤 크루 화면에 나옵니다.</p>
+    <div class="card" style="margin-bottom:16px"><h3>전체 크루 현황 <small>운영진만 보는 표</small></h3>
+      <div class="scroll"><table><tr><th>크루</th><th>단계·주간 목표</th><th class="r">이번 주</th><th class="r">누적 미달성</th><th class="r">남은 보증금</th><th>100%</th><th>현재 미션</th><th>비밀번호</th></tr>
+      ${CREWS.map(k => { const s = S[k.code]; if (!s) return `<tr><td>${esc(k.nick)}</td><td colspan="7" class="na">다음 집계 후 표시</td></tr>`;
+        const w = s.weeks.find(x => x.state === "now"); const cur = s.rounds.find(r => r.state === "now");
+        return `<tr><td class="nw"><a href="#admin" onclick="SEL='${k.code}';drawAdmin();return false">${esc(k.nick)}</a></td><td class="nw">${esc(s.stage)} · 주 ${s.weekly}개</td>
+          <td class="r">${w ? `${w.blog[0]+w.yt[0]}/${w.blog[1]+w.yt[1]}` : "-"}</td><td class="r">${s.missed}개</td><td class="r">${won(s.remaining)}</td>
+          <td>${s.perfect?'<span class="pill ok">유지</span>':'<span class="pill no">X</span>'}</td><td class="t">${cur?.mission ? esc(cur.mission.text) : '<span class="na">-</span>'}</td>
+          <td>${s.hasPassword?'<span class="pill ok">설정됨</span>':'<span class="pill no">없음</span>'}</td></tr>`; }).join("")}
+      </table></div></div>
+
+    <div class="row two">
+      <div class="card"><h3>크루 설정</h3>
+        <select style="width:100%" onchange="SEL=this.value;drawAdmin()">${EDIT.crews.map(k => `<option value="${k.code}"${k.code===SEL?" selected":""}>${esc(k.nick)} (${k.code})</option>`).join("")}</select>
+        ${c ? `<div class="grid2" style="margin-top:12px">
+          <label class="f">닉네임 (공개)<input value="${esc(c.nick)}" oninput="EDIT.crews.find(x=>x.code==='${c.code}').nick=this.value"></label>
+          <label class="f">네이버 블로그 아이디 (공개)<input value="${esc(c.blog)}" placeholder="없으면 비움" onchange="EDIT.crews.find(x=>x.code==='${c.code}').blog=cleanBlog(this.value);this.value=cleanBlog(this.value)"></label>
+          <label class="f">유튜브 @핸들 (공개)<input value="${esc(c.youtube)}" placeholder="@핸들, 없으면 비움" onchange="EDIT.crews.find(x=>x.code==='${c.code}').youtube=cleanYt(this.value);this.value=cleanYt(this.value)"></label>
+          <label class="f">블로그 주간 목표 (비공개)<input type="number" min="2" value="${pv.goal?.blog ?? 2}" oninput="(P('${c.code}').goal=P('${c.code}').goal||{}).blog=+this.value"></label>
+          <label class="f">유튜브 주간 목표 (비공개)<input type="number" min="2" value="${pv.goal?.yt ?? 2}" oninput="(P('${c.code}').goal=P('${c.code}').goal||{}).yt=+this.value"></label>
+          <label class="f">활동 지역 (비공개, 쉼표로 여러 개)<input value="${esc(pv.region||"")}" placeholder="예: 방배동, 서초" oninput="P('${c.code}').region=this.value"></label>
+          <label class="f">크루 비밀번호 (8자 이상)<input value="${esc(pv.password||"")}" placeholder="새로 정하거나 바꿀 때" autocomplete="off" oninput="P('${c.code}').password=this.value.trim()"></label>
+        </div>
+        <div class="na" style="margin-top:8px;line-height:1.6">운영 아이디를 바꾸면 옛 채널 글은 집계에서 빠지고 새 채널 기준으로 다시 셉니다. 비밀번호를 바꾸면 크루에게 새 비밀번호를 따로(카톡 등) 알려 주세요.</div>
+        <div style="margin-top:12px"><button class="btn red" onclick="delCrew('${c.code}')">이 크루 삭제</button></div>` : `<p class="na">크루가 없습니다.</p>`}
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        <h3>크루 추가</h3>
+        <div class="grid2"><label class="f">닉네임<input id="nNick"></label><label class="f">블로그 아이디<input id="nBlog"></label><label class="f">유튜브 @핸들<input id="nYt"></label></div>
+        <div style="margin-top:10px"><button class="btn light" onclick="addCrew()">명단에 추가</button></div>
+      </div>
+      <div class="card"><h3>${c ? esc(c.nick) : ""} 피드백 · 미션 <small>끝난 회차마다</small></h3>
+        ${!c ? "" : rounds.length ? rounds.slice().reverse().map((r, idx) => { const fb = (pv.feedback || {})[r.round] || {};
+          const nxt = st.rounds.find(x => x.round === r.round + 1);
+          return `<details class="wk"${idx===0?" open":""}><summary><span>${r.round}회차 <small>${md(r.start)}~${md(r.end)}</small></span></summary><div class="in">
+            ${r.mission ? `<div class="mission">이번 회차 미션: ${esc(r.mission.text)} <b>${esc(r.mission.result||"")}</b></div>` : ""}
+            ${checkTable(r)}
+            <label class="f" style="margin-top:10px">코치 피드백 (크루 화면에 그대로 보입니다)
+              <textarea oninput="FB('${c.code}','${r.round}').text=this.value">${esc(fb.text||"")}</textarea></label>
+            ${nxt ? `<label class="f" style="margin-top:8px">다음(${r.round+1}회차) 미션 — 자동 제안: ${nxt.mission && nxt.mission.by==="자동" ? esc(nxt.mission.text) : "없음(모두 통과)"}
+              <input value="${esc(fb.mission||"")}" placeholder="비워 두면 자동 미션. 적으면 이 문구가 미션이 됩니다" oninput="FB('${c.code}','${r.round}').mission=this.value"></label>` : ""}
+          </div></details>`; }).join("") : `<div class="empty">1회차(1~2주차)가 끝나면 여기에서 점검표를 보고 피드백을 쓰고, 다음 미션을 확인·수정합니다.</div>`}
+      </div>
+    </div>
+
+    <div class="card"><h3>저장</h3>
+      <div class="grid2">
+        <label class="f">GitHub 저장소<input id="gRepo" value="${esc(ls("rc-repo") || repoGuess())}" placeholder="계정/저장소"></label>
+        <label class="f">GitHub 열쇠 (이 브라우저에만 보관)<input id="gTok" type="password" value="${esc(ls("rc-token"))}" placeholder="github_pat_..."></label>
+      </div>
+      <div class="na" style="margin-top:6px;line-height:1.6">열쇠는 GitHub 설정의 Fine-grained token으로, 이 저장소에만 Contents(읽기·쓰기)와 Actions(읽기·쓰기) 권한을 주어 만듭니다. 공용 PC에서는 저장 후 '열쇠 지우기'를 누르세요.</div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="save()">저장하고 집계 돌리기</button>
+        <button class="btn light" onclick="ls('rc-token',null);document.getElementById('gTok').value=''">열쇠 지우기</button>
+        <button class="btn light" onclick="ADMIN=null;EDIT=null;drawAdmin()">로그아웃</button></div>
+      <div class="msg" id="smsg"></div></div>`;
+}
+async function adminLogin(){
+  const pw = document.getElementById("apw").value, m = document.getElementById("amsg");
+  m.className = "msg"; m.textContent = "여는 중…";
+  try {
+    const store = await unlock(await fetchBox("store"), pw);
+    let state = null; try { state = await unlock(await fetchBox("state"), pw); } catch(e) {}
+    ADMIN = {pw, store, state}; EDIT = null; drawAdmin();
+  } catch (e) { m.className = "msg err"; m.textContent = e.message === "nofile" ? "아직 첫 집계 전입니다 (Secrets에 ADMIN_PASSWORD를 넣고 Actions를 한 번 돌려 주세요)." : "비밀번호가 맞지 않습니다."; }
+}
+function addCrew(){
+  const nick = document.getElementById("nNick").value.trim(), blog = cleanBlog(document.getElementById("nBlog").value), yt = cleanYt(document.getElementById("nYt").value);
+  if (!nick || (!blog && !yt)) { alert("닉네임과, 블로그·유튜브 중 하나는 필요합니다."); return; }
+  let code; do { code = [...crypto.getRandomValues(new Uint8Array(3))].map(b => b.toString(16).padStart(2,"0")).join(""); } while (EDIT.crews.some(x => x.code === code));
+  EDIT.crews.push({code, nick, blog, youtube: yt}); EDIT.store.crews[code] = {goal:{blog:2, yt:2}, region:"", password:""};
+  SEL = code; drawAdmin();
+}
+function delCrew(code){
+  const c = EDIT.crews.find(x => x.code === code);
+  if (!confirm(`${c.nick} 크루를 명단에서 뺄까요? 저장해야 반영됩니다.`)) return;
+  EDIT.crews = EDIT.crews.filter(x => x.code !== code); delete EDIT.store.crews[code]; SEL = null; drawAdmin();
+}
+const CREWS_HEAD = `// 기수 설정과 크루 명단(공개 정보만) — 운영진 화면이 고치는 파일 (collector와 화면이 같이 읽는다)
+//   code   : 크루 탭 주소(#code)와 잠금 파일 이름. 크루에게 나간 뒤에는 바꾸지 않는다
+//   nick   : 화면에 보이는 이름. 실명·연락처는 넣지 않는다 (공개 저장소)
+//   blog   : 네이버 블로그 아이디, youtube: 유튜브 @핸들 (없으면 "")
+// 주간 목표·활동 지역·크루 비밀번호·피드백은 secure/store.enc(관리자 비밀번호로 잠김)에 있다 → 운영진 화면에서 고친다
+`;
+function crewsText(){
+  return CREWS_HEAD + "const CONFIG = " + JSON.stringify({cohort: CO, crews: EDIT.crews.map(c => ({code:c.code, nick:c.nick.trim(), blog:c.blog||"", youtube:c.youtube||""}))}, null, 1) + ";\n";
+}
+const toB64 = s => b64.to(new TextEncoder().encode(s));
+async function gh(repo, tok, path, opt = {}){
+  const r = await fetch(`https://api.github.com/repos/${repo}/${path}`, {...opt, headers:{Authorization:`Bearer ${tok}`, Accept:"application/vnd.github+json", ...(opt.headers||{})}});
+  if (r.status === 404 && !opt.method) return null;
+  if (!r.ok) throw new Error(`GitHub ${r.status} ${(await r.json().catch(()=>({}))).message || ""}`);
+  return r.status === 204 ? {} : r.json();
+}
+async function putFile(repo, tok, path, text, msg){
+  const cur = await gh(repo, tok, `contents/${path}?ref=main`);
+  await gh(repo, tok, `contents/${path}`, {method:"PUT", body: JSON.stringify({message: msg, branch:"main", content: toB64(text), ...(cur ? {sha: cur.sha} : {})})});
+  return cur;
+}
+async function save(){
+  const m = document.getElementById("smsg"), repo = document.getElementById("gRepo").value.trim(), tok = document.getElementById("gTok").value.trim();
+  const err = t => { m.className = "msg err"; m.textContent = t; };
+  m.className = "msg";
+  for (const c of EDIT.crews) {
+    const pv = P(c.code);
+    if (!c.nick.trim()) return err("닉네임이 빈 크루가 있습니다.");
+    if (/\d{2,3}-?\d{3,4}-?\d{4}|@.+\./.test(c.nick)) return err(`${c.nick}: 닉네임에 연락처·이메일은 넣을 수 없습니다 (공개 화면).`);
+    if (!c.blog && !c.youtube) return err(`${c.nick}: 블로그·유튜브 중 하나는 있어야 합니다.`);
+    if ((c.blog && (pv.goal?.blog ?? 2) < 2) || (c.youtube && (pv.goal?.yt ?? 2) < 2)) return err(`${c.nick}: 채널별 주간 목표는 최소 2개입니다.`);
+    if (pv.password && pv.password.length < 8) return err(`${c.nick}: 크루 비밀번호는 8자 이상이어야 합니다.`);
+  }
+  if (!repo || !tok) return err("GitHub 저장소와 열쇠를 넣어 주세요.");
+  ls("rc-repo", repo); ls("rc-token", tok);
+  try {
+    m.textContent = "잠그는 중…";
+    const box = await lock(EDIT.store, ADMIN.pw);
+    m.textContent = "저장소에 올리는 중…";
+    await putFile(repo, tok, "secure/store.enc", JSON.stringify(box), "운영진 화면: 비공개 설정·피드백 저장");
+    const text = crewsText(), cur = await gh(repo, tok, "contents/crews.js?ref=main");
+    const curText = cur ? new TextDecoder().decode(b64.from(cur.content.replace(/\n/g,""))) : "";
+    if (curText !== text) await putFile(repo, tok, "crews.js", text, "운영진 화면: 크루 명단 변경");
+    m.textContent = "집계를 돌리는 중…";
+    await gh(repo, tok, "actions/workflows/daily.yml/dispatches", {method:"POST", body: JSON.stringify({ref:"main"})});
+    ADMIN.store = JSON.parse(JSON.stringify(EDIT.store));
+    m.className = "msg ok"; m.textContent = "저장했습니다. 2~3분 뒤 새로고침하면 크루 화면과 위 표에 반영됩니다.";
+  } catch (e) { err("저장하지 못했습니다 — " + e.message + " (열쇠 권한·저장소 이름을 확인해 주세요)"); }
+}
+
+function draw(){
+  charts.forEach(c => c.destroy()); charts = [];
+  renderTabs();
+  if (tab === "all") drawAll(); else if (tab === "admin") drawAdmin(); else drawCrew(tab);
+}
+header();
+const h0 = location.hash.slice(1); if (CREWS.some(c => c.code === h0) || h0 === "admin") tab = h0;
+window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if ((k==="all"||k==="admin"||CREWS.some(c=>c.code===k)) && k !== tab) { tab = k; draw(); } });
+draw();
+autoOpen().then(() => { if (Object.keys(MINE).length) draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+"""업그레이드 미션 자동 판정 — missions.js 기준표로 회차(2주)마다 점검·미션 배정·반영 판정.
+
+회차 r = r*2-1, r*2 주차. 1회차가 끝나면 2회차 미션이 나오고, 2회차 글·영상으로 그 미션 반영 여부를 본다.
+기록에 남는 것 없이 매번 글·영상 목록으로 처음부터 다시 계산한다 (같은 입력이면 같은 결과).
+"""
+import re
+from collections import Counter
+
+
+def _items(items, ch):
+    return [i for i in items if ch == "all" or i["ch"] == ch]
+
+
+def measure(rule, items, crew, private):
+    """기준 하나의 값. 해당 콘텐츠가 없거나 판정할 수 없으면 None"""
+    rid, its = rule["id"], _items(items, rule["ch"])
+    if not its:
+        return None
+    blog = [i for i in its if i["ch"] == "blog"]
+    if rid == "disclosure":
+        known = [i for i in blog if i.get("disc") is not None]
+        return round(sum(1 for i in known if i["disc"]) / len(known) * 100) if known else None
+    if rid == "region":
+        words = [w.strip() for w in re.split(r"[,\s]+", private.get("region", "")) if w.strip()]
+        if not words:
+            return None
+        return round(sum(1 for i in its if any(w in i["title"] for w in words)) / len(its) * 100)
+    if rid == "chars":
+        v = [i["chars"] for i in blog if i.get("chars") is not None]
+        return round(sum(v) / len(v)) if v else None
+    if rid == "photos":
+        v = [i["imgs"] for i in blog if i.get("imgs") is not None]
+        return round(sum(v) / len(v), 1) if v else None
+    if rid == "spread":
+        per = Counter((i["ch"], i["date"][:10]) for i in its)
+        return max(per.values())
+    if rid == "mix":
+        if not crew.get("youtube"):
+            return None
+        k = Counter(i.get("kind") for i in its)
+        return min(k.get("쇼츠", 0), k.get("영상", 0))
+    if rid == "reactions":
+        v = [(i.get("likes") or 0) + (i.get("comments") or 0) for i in blog]
+        return round(sum(v) / len(v), 1) if v else None
+    return None
+
+
+def passes(rule, value, level):
+    if value is None:
+        return None
+    return value <= level if rule.get("lower") else value >= level
+
+
+def mission_text(rule, level):
+    return rule["mission"].replace("{level}", f"{level:g}")
+
+
+def rounds(cfg_missions, cohort, weeks, items, crew, private, today_iso):
+    """회차별 [점검표, 받은 미션, 반영 결과, 피드백] 목록"""
+    rules, rw = cfg_missions["rules"], cfg_missions.get("roundWeeks", 2)
+    feedback = private.get("feedback", {})          # {"회차": {"text": 피드백, "mission": 다음 회차 미션 직접 지정}}
+    n = (len(weeks) + rw - 1) // rw
+    out, given, done_rules, next_m = [], {}, set(), None
+    for r in range(1, n + 1):
+        ws = weeks[(r - 1) * rw: r * rw]
+        start, end = ws[0]["start"], ws[-1]["end"]
+        state = "done" if all(w["state"] == "done" for w in ws) else ("later" if all(w["state"] == "later" for w in ws) else "now")
+        its = [i for i in items if start <= i["date"][:10] <= end]
+        checks = []
+        for rule in rules:
+            v = measure(rule, its, crew, private)
+            checks.append({"id": rule["id"], "name": rule["name"], "check": rule["check"], "unit": rule["unit"],
+                           "value": v, "level": rule["levels"][0], "pass": passes(rule, v, rule["levels"][0])})
+        m = next_m
+        if m and m.get("rule"):
+            rule = next(x for x in rules if x["id"] == m["rule"])
+            v = measure(rule, its, crew, private)
+            ok = passes(rule, v, m["level"])
+            m = {**m, "value": v,
+                 "result": ("진행 중" if state != "done" else "해당 없음") if ok is None else
+                           (("반영" if ok else "미반영") if state == "done" else ("반영 중" if ok else "진행 중"))}
+            if state == "done" and ok:
+                done_rules.add(rule["id"])
+        elif m:
+            m = {**m, "result": "진행자 확인"}
+        row = {"round": r, "start": start, "end": end, "state": state, "checks": checks, "mission": m,
+               "feedback": (feedback.get(str(r)) or {}).get("text", "")}
+        out.append(row)
+        # 다음 회차 미션 (이번 회차가 끝났을 때만 정해진다)
+        next_m = None
+        if state != "done" or r == n:
+            continue
+        custom = (feedback.get(str(r)) or {}).get("mission", "").strip()
+        if custom:
+            next_m = {"rule": None, "text": custom, "by": "진행자"}
+            continue
+        if m and m.get("rule") and m.get("result") == "미반영":
+            rule = next(x for x in rules if x["id"] == m["rule"])
+            li = min(rule["levels"].index(m["level"]) + 1 if m["level"] in rule["levels"] else 0, len(rule["levels"]) - 1)
+            lv = rule["levels"][li]
+            next_m = {"rule": rule["id"], "name": rule["name"], "level": lv, "text": mission_text(rule, lv), "by": "자동", "retry": True}
+            continue
+        for rule, c in zip(rules, checks):
+            if c["pass"] is False and rule["id"] not in done_rules:
+                lv = rule["levels"][0]
+                next_m = {"rule": rule["id"], "name": rule["name"], "level": lv, "text": mission_text(rule, lv), "by": "자동"}
+                break
+        if next_m is None:
+            if all(c["pass"] is None for c in checks):   # 이 회차에 올린 글·영상이 없어 잴 것이 없음
+                next_m = {"rule": None, "text": "먼저 주간 목표 개수부터 채워 보세요. 예약 발행을 걸어 두면 바쁜 주에도 빠지지 않습니다.", "by": "자동"}
+            else:
+                next_m = {"rule": None, "text": "기준표를 모두 채웠습니다. 지금 페이스를 그대로 이어가세요.", "by": "자동"}
+    return out
