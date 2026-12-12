@@ -15,7 +15,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 52
+     "views": 60
     },
     {
      "ch": "yt",
@@ -25,7 +25,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 6064
+     "views": 6122
     },
     {
      "ch": "yt",
@@ -35,7 +35,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 103
+     "views": 105
     },
     {
      "ch": "yt",
@@ -115,7 +115,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3654
+     "views": 3664
     }
    ],
    "errors": [],
@@ -158,10 +158,10 @@ const DATA = {
      850,
      61784,
      61000,
-     20410
+     20488
     ]
    ],
-   "checked": "2026-12-12 19:07"
+   "checked": "2026-12-12 19:08"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -373,7 +373,7 @@ const DATA = {
      4729
     ]
    ],
-   "checked": "2026-12-12 19:07"
+   "checked": "2026-12-12 19:08"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -402,14 +402,14 @@ const DATA = {
      0
     ]
    ],
-   "checked": "2026-12-12 19:07"
+   "checked": "2026-12-12 19:08"
   }
  },
  "team": {
   "crews": 3,
   "posts": 26,
-  "rate": 60,
+  "rate": 68,
   "donated": 0
  },
- "updated": "2026-12-12 19:07"
+ "updated": "2026-12-12 19:08"
 };
