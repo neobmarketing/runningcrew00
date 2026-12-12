@@ -25,7 +25,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 6122
+     "views": 6142
     },
     {
      "ch": "yt",
@@ -35,7 +35,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 105
+     "views": 104
     },
     {
      "ch": "yt",
@@ -45,7 +45,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 239
+     "views": 238
     },
     {
      "ch": "yt",
@@ -55,7 +55,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 785
+     "views": 789
     },
     {
      "ch": "yt",
@@ -85,7 +85,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3519
+     "views": 3522
     },
     {
      "ch": "yt",
@@ -95,7 +95,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1947
+     "views": 1944
     },
     {
      "ch": "yt",
@@ -105,7 +105,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3621
+     "views": 3625
     },
     {
      "ch": "yt",
@@ -115,7 +115,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 3664
+     "views": 3660
     }
    ],
    "errors": [],
@@ -158,10 +158,10 @@ const DATA = {
      850,
      61784,
      61000,
-     20488
+     20510
     ]
    ],
-   "checked": "2026-12-12 19:08"
+   "checked": "2026-12-12 19:09"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -373,7 +373,7 @@ const DATA = {
      4729
     ]
    ],
-   "checked": "2026-12-12 19:08"
+   "checked": "2026-12-12 19:09"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -402,7 +402,7 @@ const DATA = {
      0
     ]
    ],
-   "checked": "2026-12-12 19:08"
+   "checked": "2026-12-12 19:09"
   }
  },
  "team": {
@@ -411,5 +411,5 @@ const DATA = {
   "rate": 68,
   "donated": 0
  },
- "updated": "2026-12-12 19:08"
+ "updated": "2026-12-12 19:09"
 };
