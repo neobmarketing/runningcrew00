@@ -187,17 +187,49 @@ def yt_videos(cid, since):
     return out
 
 
-# ───────────── 주차 계산 ─────────────
-def weeks_of(cohort, items, goal, today):
+# ───────────── 진행 기간·주차 ─────────────
+def period(cohort):
+    """진행 기간 (시작일, 종료일). 종료일이 없으면 시작일 + weeks주"""
     start = date.fromisoformat(cohort["start"])
+    end = date.fromisoformat(cohort["end"]) if cohort.get("end") else start + timedelta(days=7 * cohort["weeks"] - 1)
+    return start, end
+
+
+def week_spans(cohort):
+    """시작일부터 7일씩 끊은 주차. 마지막 주는 종료일까지만 (짧을 수 있음)"""
+    start, end = period(cohort)
+    spans, ws = [], start
+    while ws <= end:
+        spans.append((ws, min(ws + timedelta(days=6), end)))
+        ws += timedelta(days=7)
+    return spans
+
+
+def daily_rule(rows):
+    """채널마다 하루 1개만 인정: 기준을 통과한 글·영상 중 그날 가장 먼저 올린 1개만 ok"""
+    seen = set()
+    for it in sorted(rows, key=lambda x: x["date"]):
+        it.setdefault("ok0", it["ok"])
+        it.setdefault("why0", it["reason"])
+        key = (it["ch"], it["date"][:10])
+        if it["ok0"] and key in seen:
+            it["ok"], it["reason"] = False, "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)"
+        else:
+            it["ok"], it["reason"] = it["ok0"], it["why0"]
+            if it["ok0"]:
+                seen.add(key)
+    return rows
+
+
+def weeks_of(cohort, items, goal, today):
     rows = []
-    for w in range(cohort["weeks"]):
-        ws, we = start + timedelta(days=7 * w), start + timedelta(days=7 * w + 6)
+    for w, (ws, we) in enumerate(week_spans(cohort)):
+        days = (we - ws).days + 1
         state = "done" if we < today else ("now" if ws <= today else "later")
-        row = {"week": w + 1, "start": ws.isoformat(), "end": we.isoformat(), "state": state}
+        row = {"week": w + 1, "start": ws.isoformat(), "end": we.isoformat(), "state": state, "days": days}
         miss = 0
         for ch in ("blog", "yt"):
-            g = goal.get(ch, 0)
+            g = min(goal.get(ch, 0), days)      # 하루 1개만 인정이므로 짧은 주는 날수까지만
             n = sum(1 for it in items if it["ch"] == ch and it["ok"] and ws.isoformat() <= it["date"][:10] <= we.isoformat())
             row[ch] = [n, g]
             if state == "done":
@@ -207,7 +239,7 @@ def weeks_of(cohort, items, goal, today):
     return rows
 
 
-def collect_crew(c, prev, cohort, since, today):
+def collect_crew(c, prev, cohort, since, today, until=None):
     """크루 한 명 수집 → (기록, 실패 채널 목록)"""
     known = {it["url"]: it for it in prev.get("items", [])
              # 운영 아이디를 바꾸면 옛 채널 글은 빼고 새로 센다
@@ -258,7 +290,9 @@ def collect_crew(c, prev, cohort, since, today):
             errors.append(str(e))
             failed.append("유튜브")
 
-    rows = sorted(items.values(), key=lambda it: it["date"], reverse=True)
+    # 진행 기간 안의 글·영상만 남기고, 채널별 하루 1개 규칙 적용
+    rows = [it for it in items.values() if since.isoformat() <= it["date"][:10] <= (until or today).isoformat()]
+    rows = sorted(daily_rule(rows), key=lambda it: it["date"], reverse=True)
     yt_views = sum(it.get("views") or 0 for it in rows if it["ch"] == "yt")
     history = put_row(history, [today.isoformat(), stats["blog"].get("neighbors"), stats["blog"].get("visitorsTotal"),
                                 stats["yt"].get("subs"), yt_views if c.get("youtube") else None])
@@ -279,13 +313,14 @@ def private_view(c, pub, cohort, priv, today):
         goal["yt"] = int(g.get("yt") or 2)
     weeks = weeks_of(cohort, pub["items"], goal, today)
     weekly = sum(goal.values())
-    deposit = min(cohort["depositCap"], weekly * cohort["weeks"] * cohort["perMiss"])
+    slots = sum(w["blog"][1] + w["yt"][1] for w in weeks)          # 기간 전체 목표 개수
+    deposit = min(cohort["depositCap"], slots * cohort["perMiss"])
     missed = sum(w["miss"] for w in weeks if w["miss"] is not None)
     deducted = min(deposit, missed * cohort["perMiss"])
     stage = next(s for s in STAGES if weekly >= s[0]) if weekly >= 2 else STAGES[-1]
     return {"code": c["code"], "nick": c["nick"], "goal": goal, "weekly": weekly, "stage": stage[1], "support": stage[2],
             "region": priv.get("region", ""), "weeks": weeks, "deposit": deposit, "missed": missed, "deducted": deducted,
-            "remaining": deposit - deducted, "perfect": missed == 0,
+            "remaining": deposit - deducted, "perfect": missed == 0, "slots": slots,
             "rounds": missions.rounds(MISSIONS_CFG, cohort, weeks, pub["items"], {**c, "nick": c["nick"]}, priv, today.isoformat()),
             "updated": now().strftime("%Y-%m-%d %H:%M")}
 
@@ -295,16 +330,16 @@ def main(only=None):
     MISSIONS_CFG = read_js(MISSIONS_JS, "MISSIONS")
     cfg = read_js(CREWS, "CONFIG")
     cohort = cfg["cohort"]
-    since = date.fromisoformat(cohort["start"])
+    since, until = period(cohort)   # 진행 기간 안에 올린 글·영상만 센다
     old = read_js(DATA, "DATA") if DATA.exists() else {"crews": {}}
     today = now().date()
-    out, failed = {"cohort": cohort["name"], "crews": {}}, []
+    out, failed = {"cohort": cohort["name"], "period": [since.isoformat(), until.isoformat()], "crews": {}}, []
     for c in cfg["crews"]:
         prev = old.get("crews", {}).get(c["code"], {})
         if only and c["code"] not in only and prev:   # 일부 크루만 다시 집계할 때 나머지는 그대로
             out["crews"][c["code"]] = prev
             continue
-        rec, bad = collect_crew(c, prev, cohort, since, today)
+        rec, bad = collect_crew(c, prev, cohort, since, today, until)
         out["crews"][c["code"]] = rec
         failed += [f"{c['nick']} {b}" for b in bad]
         print(f"{c['nick']}: 글·영상 {len(rec['items'])}개 · 오류 {len(rec['errors'])}", flush=True)
