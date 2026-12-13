@@ -16,7 +16,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비, 행복한 중개업으로 해피머니 만들기",
      "neighbors": 850,
-     "visitorsTotal": 61790
+     "visitorsTotal": 61792
     },
     "yt": {
      "subs": 61000,
@@ -50,7 +50,7 @@ const DATA = {
     ],
     [
      "2026-12-14",
-     1
+     3
     ]
    ],
    "history": [
@@ -71,12 +71,12 @@ const DATA = {
     [
      "2026-12-14",
      850,
-     61790,
+     61792,
      61000,
      0
     ]
    ],
-   "checked": "2026-12-14 00:40"
+   "checked": "2026-12-14 06:59"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -119,7 +119,7 @@ const DATA = {
      0
     ]
    ],
-   "checked": "2026-12-14 00:40"
+   "checked": "2026-12-14 07:00"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -131,7 +131,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비",
      "neighbors": 583,
-     "visitorsTotal": 121094
+     "visitorsTotal": 121095
     },
     "yt": {
      "subs": 2,
@@ -157,12 +157,12 @@ const DATA = {
     [
      "2026-12-14",
      583,
-     121094,
+     121095,
      2,
      0
     ]
    ],
-   "checked": "2026-12-14 00:40"
+   "checked": "2026-12-14 07:00"
   }
  },
  "team": {
@@ -171,5 +171,5 @@ const DATA = {
   "rate": 0,
   "donated": 0
  },
- "updated": "2026-12-14 00:40"
+ "updated": "2026-12-14 07:00"
 };
