@@ -13,13 +13,37 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-16 18:30",
+     "title": "\"반년째 매매 계약 못했다\" 거래 절벽에 3분기 공인중개사 역대 세 번째 감소폭_ #중개실무 #부동산중개실무 #네오비",
+     "url": "https://www.youtube.com/watch?v=KA4fvSjrua4",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "영상",
+     "views": 2100,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-16 10:00",
+     "title": "📣 공인중개사 네이버 재광고, 렛츠 안 들어가고 끝내는 법 | 부동산이지 사용법",
+     "url": "https://www.youtube.com/watch?v=I5Z-EjtTu9Y",
+     "ok": true,
+     "reason": "",
+     "kind": "영상",
+     "views": 186,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-15 18:30",
      "title": "재개발·재건축 중개 프로는 이렇게 일합니다_ #중개실무 #부동산중개실무 #네오비",
      "url": "https://www.youtube.com/shorts/-KE9H_frymc",
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 353,
+     "views": 1164,
      "ok0": true,
      "why0": ""
     },
@@ -31,7 +55,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 122,
+     "views": 251,
      "ok0": true,
      "why0": ""
     },
@@ -43,7 +67,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 8843,
+     "views": 10704,
      "ok0": true,
      "why0": ""
     }
@@ -53,7 +77,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비, 행복한 중개업으로 해피머니 만들기",
      "neighbors": 850,
-     "visitorsTotal": 61815
+     "visitorsTotal": 61820
     },
     "yt": {
      "subs": 61000,
@@ -95,6 +119,10 @@ const DATA = {
     ],
     [
      "2026-12-16",
+     5
+    ],
+    [
+     "2026-12-17",
      0
     ]
    ],
@@ -133,9 +161,16 @@ const DATA = {
      61815,
      61000,
      9318
+    ],
+    [
+     "2026-12-17",
+     850,
+     61820,
+     61000,
+     14405
     ]
    ],
-   "checked": "2026-12-16 01:03"
+   "checked": "2026-12-17 00:15"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -144,8 +179,64 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-16 18:30",
+     "title": "50·60대 클로드 왕초보 | 매달 모임 공지, 한마디면 끝! 📢 (AI 왕초보 탈출)",
+     "url": "https://www.youtube.com/shorts/eb5rvsUpeZw",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "쇼츠",
+     "views": 115,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "blog",
+     "date": "2026-12-16 17:02",
+     "title": "세 놓은 단독주택 보유세, 실거주 전환 전에 꼭 확인할 공시가 구간과 기준일",
+     "url": "https://blog.naver.com/budongsanis/224519093588",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "chars": 3274,
+     "imgs": 10,
+     "disc": false,
+     "likes": 1,
+     "comments": 1,
+     "shares": 0,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-16 12:48",
+     "title": "처음 아파트 사실 때 이 순서만 기억하세요🏠 아파트 매수 순서 8단계",
+     "url": "https://www.youtube.com/shorts/9IywxsKcE8M",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 778,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "blog",
+     "date": "2026-12-16 10:54",
+     "title": "공인중개사 창업설명회 가기 전 정리할 질문 7가지, 내 답을 먼저 적어가면 3시간이 달라집니다",
+     "url": "https://blog.naver.com/budongsanis/224518568558",
+     "ok": true,
+     "reason": "",
+     "chars": 4048,
+     "imgs": 10,
+     "disc": false,
+     "likes": 2,
+     "comments": 0,
+     "shares": 1,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-15 18:30",
-     "title": "50·60대 클로드 왕초보 사용법 | 말 한마디로 앱 뚝딱 만들기 📱 (AI 왕초보 탈출 2편)",
+     "title": "50·60대 코딩 몰라도 말로 앱 만들기 📱 | 무료 AI 클로드 사용법 (AI 왕초보 탈출 2편)",
      "url": "https://www.youtube.com/watch?v=qCePhH0jSyU",
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
@@ -178,7 +269,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1053,
+     "views": 1161,
      "ok0": true,
      "why0": ""
     },
@@ -219,12 +310,12 @@ const DATA = {
    "stats": {
     "blog": {
      "name": "부동산이즈 프랜차이즈",
-     "neighbors": 4,
-     "visitorsTotal": 114
+     "neighbors": 6,
+     "visitorsTotal": 135
     },
     "yt": {
-     "subs": 8,
-     "subsText": "8"
+     "subs": 9,
+     "subsText": "9"
     }
    },
    "visitors": [],
@@ -263,9 +354,16 @@ const DATA = {
      114,
      8,
      1055
+    ],
+    [
+     "2026-12-17",
+     6,
+     135,
+     9,
+     2056
     ]
    ],
-   "checked": "2026-12-16 01:03"
+   "checked": "2026-12-17 00:15"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -277,7 +375,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비",
      "neighbors": 583,
-     "visitorsTotal": 121115
+     "visitorsTotal": 121119
     },
     "yt": {
      "subs": 2,
@@ -320,16 +418,23 @@ const DATA = {
      121115,
      2,
      0
+    ],
+    [
+     "2026-12-17",
+     583,
+     121119,
+     2,
+     0
     ]
    ],
-   "checked": "2026-12-16 01:03"
+   "checked": "2026-12-17 00:15"
   }
  },
  "team": {
   "crews": 3,
-  "posts": 5,
-  "rate": 26,
+  "posts": 8,
+  "rate": 42,
   "donated": 0
  },
- "updated": "2026-12-16 01:03"
+ "updated": "2026-12-17 00:15"
 };
