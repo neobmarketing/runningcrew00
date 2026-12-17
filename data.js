@@ -13,13 +13,37 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-17 18:30",
+     "title": "개업 공인중개사는 왜 소공을 채용할까요?_ #중개실무 #부동산중개실무 #네오비",
+     "url": "https://www.youtube.com/shorts/oYhXi565R5k",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 184,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-17 18:30",
+     "title": "공인중개사 피클 AI 활용법 | 직원 뽑지 말고 AI 비서에게 시키세요 📞 (중개사 AI 활용 1편)",
+     "url": "https://www.youtube.com/watch?v=rhRYheoSfXY",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "영상",
+     "views": 479,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-16 18:30",
      "title": "\"반년째 매매 계약 못했다\" 거래 절벽에 3분기 공인중개사 역대 세 번째 감소폭_ #중개실무 #부동산중개실무 #네오비",
      "url": "https://www.youtube.com/watch?v=KA4fvSjrua4",
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 2100,
+     "views": 6716,
      "ok0": true,
      "why0": ""
     },
@@ -31,7 +55,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 186,
+     "views": 241,
      "ok0": true,
      "why0": ""
     },
@@ -43,7 +67,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1164,
+     "views": 1378,
      "ok0": true,
      "why0": ""
     },
@@ -55,7 +79,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 251,
+     "views": 286,
      "ok0": true,
      "why0": ""
     },
@@ -67,7 +91,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 10704,
+     "views": 11834,
      "ok0": true,
      "why0": ""
     }
@@ -77,7 +101,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비, 행복한 중개업으로 해피머니 만들기",
      "neighbors": 850,
-     "visitorsTotal": 61820
+     "visitorsTotal": 61825
     },
     "yt": {
      "subs": 61000,
@@ -123,6 +147,10 @@ const DATA = {
     ],
     [
      "2026-12-17",
+     5
+    ],
+    [
+     "2026-12-18",
      0
     ]
    ],
@@ -168,9 +196,16 @@ const DATA = {
      61820,
      61000,
      14405
+    ],
+    [
+     "2026-12-18",
+     850,
+     61825,
+     61000,
+     21118
     ]
    ],
-   "checked": "2026-12-17 00:15"
+   "checked": "2026-12-18 00:15"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -179,13 +214,65 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-17 18:30",
+     "title": "피클 AI 사용법 | 전화 대신 걸어주는 AI 비서, 가입부터 활용 4가지 📞 (AI 비서 완전정복 1편)",
+     "url": "https://www.youtube.com/watch?v=C0JCCQxykn0",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "영상",
+     "views": 3,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-17 18:30",
+     "title": "50·60대 클로드 왕초보 | 이 문자, 보이스피싱일까? 검사 앱 뚝딱 🚨 (AI 왕초보 탈출)",
+     "url": "https://www.youtube.com/shorts/_x8uhoYl8p0",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "쇼츠",
+     "views": 60,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-17 13:38",
+     "title": "🏠 첫 전세 구하는 분 필수! 전세사기 당하지 않는 방법 9단계 #전세사기 #전세계약",
+     "url": "https://www.youtube.com/shorts/DB_RfKe-XTs",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 933,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "blog",
+     "date": "2026-12-17 10:35",
+     "title": "계약갱신요구권 vs 재계약, 전세 만기 앞둔 손님 응대법과 공인중개사 체크리스트 2026",
+     "url": "https://blog.naver.com/budongsanis/224519931496",
+     "ok": true,
+     "reason": "",
+     "chars": 4516,
+     "imgs": 10,
+     "disc": false,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-16 18:30",
      "title": "50·60대 클로드 왕초보 | 매달 모임 공지, 한마디면 끝! 📢 (AI 왕초보 탈출)",
      "url": "https://www.youtube.com/shorts/eb5rvsUpeZw",
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 115,
+     "views": 155,
      "ok0": true,
      "why0": ""
     },
@@ -213,7 +300,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 778,
+     "views": 1086,
      "ok0": true,
      "why0": ""
     },
@@ -241,7 +328,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 2,
+     "views": 6,
      "ok0": true,
      "why0": ""
     },
@@ -269,7 +356,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1161,
+     "views": 1173,
      "ok0": true,
      "why0": ""
     },
@@ -311,11 +398,11 @@ const DATA = {
     "blog": {
      "name": "부동산이즈 프랜차이즈",
      "neighbors": 6,
-     "visitorsTotal": 135
+     "visitorsTotal": 166
     },
     "yt": {
-     "subs": 9,
-     "subsText": "9"
+     "subs": 11,
+     "subsText": "11"
     }
    },
    "visitors": [],
@@ -361,9 +448,16 @@ const DATA = {
      135,
      9,
      2056
+    ],
+    [
+     "2026-12-18",
+     6,
+     166,
+     11,
+     3416
     ]
    ],
-   "checked": "2026-12-17 00:15"
+   "checked": "2026-12-18 00:15"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -375,7 +469,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비",
      "neighbors": 583,
-     "visitorsTotal": 121119
+     "visitorsTotal": 121130
     },
     "yt": {
      "subs": 2,
@@ -425,16 +519,23 @@ const DATA = {
      121119,
      2,
      0
+    ],
+    [
+     "2026-12-18",
+     583,
+     121130,
+     2,
+     0
     ]
    ],
-   "checked": "2026-12-17 00:15"
+   "checked": "2026-12-18 00:15"
   }
  },
  "team": {
   "crews": 3,
-  "posts": 8,
-  "rate": 42,
+  "posts": 11,
+  "rate": 58,
   "donated": 0
  },
- "updated": "2026-12-17 00:15"
+ "updated": "2026-12-18 00:15"
 };
