@@ -13,13 +13,25 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-18 18:30",
+     "title": "1·2심 다 이겼던 중개사가 대법원에서 무너진 이유! 다가구 중개 소송 피하는 4단계 실무 프로세스_ #중개실무 #부동산중개실무 #네오비",
+     "url": "https://www.youtube.com/watch?v=cccZjMVqLLg",
+     "ok": true,
+     "reason": "",
+     "kind": "영상",
+     "views": 1931,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-17 18:30",
      "title": "개업 공인중개사는 왜 소공을 채용할까요?_ #중개실무 #부동산중개실무 #네오비",
      "url": "https://www.youtube.com/shorts/oYhXi565R5k",
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 184,
+     "views": 725,
      "ok0": true,
      "why0": ""
     },
@@ -31,7 +43,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 479,
+     "views": 2318,
      "ok0": true,
      "why0": ""
     },
@@ -43,7 +55,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 6716,
+     "views": 7653,
      "ok0": true,
      "why0": ""
     },
@@ -55,7 +67,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 241,
+     "views": 269,
      "ok0": true,
      "why0": ""
     },
@@ -67,7 +79,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1378,
+     "views": 1462,
      "ok0": true,
      "why0": ""
     },
@@ -79,7 +91,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 286,
+     "views": 302,
      "ok0": true,
      "why0": ""
     },
@@ -91,7 +103,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 11834,
+     "views": 12230,
      "ok0": true,
      "why0": ""
     }
@@ -101,7 +113,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비, 행복한 중개업으로 해피머니 만들기",
      "neighbors": 850,
-     "visitorsTotal": 61825
+     "visitorsTotal": 61829
     },
     "yt": {
      "subs": 61000,
@@ -151,6 +163,10 @@ const DATA = {
     ],
     [
      "2026-12-18",
+     4
+    ],
+    [
+     "2026-12-19",
      0
     ]
    ],
@@ -203,9 +219,16 @@ const DATA = {
      61825,
      61000,
      21118
+    ],
+    [
+     "2026-12-19",
+     850,
+     61829,
+     61000,
+     26890
     ]
    ],
-   "checked": "2026-12-18 00:15"
+   "checked": "2026-12-19 00:14"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -214,13 +237,81 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-18 18:30",
+     "title": "메타 뮤즈 AI 사용법 | 설치만 하고 끄셨나요? 쇼핑·여행까지 맡기는 AI 비서 🛒 (AI 비서 완전정복 2편)",
+     "url": "https://www.youtube.com/watch?v=4fzCK9btn-E",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "영상",
+     "views": 0,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-18 18:30",
+     "title": "50·60대 클로드 왕초보 | 물건 이름만 넣으면 최저가 한 번에! 🛒 (AI 왕초보 탈출)",
+     "url": "https://www.youtube.com/shorts/dYcUWb8jxIM",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "쇼츠",
+     "views": 232,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-18 15:43",
+     "title": "아파트 살 사람 필수 📱 임장 전 반드시 확인할 부동산 어플 5가지 (호갱노노·아실) 🏠",
+     "url": "https://www.youtube.com/shorts/85H76ruoPvo",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 104,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "blog",
+     "date": "2026-12-18 15:22",
+     "title": "마포구 시세와 주변 단지 흐름까지 한눈에, 마포 염리 센터 부동산 이즈 스카이(703-2700) 단지 내 공인중개사 사무소에 다녀왔어요",
+     "url": "https://blog.naver.com/budongsanis/224521711956",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "chars": 2677,
+     "imgs": 10,
+     "disc": false,
+     "likes": 0,
+     "comments": 0,
+     "shares": 1,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "blog",
+     "date": "2026-12-18 10:56",
+     "title": "중개사무소 입지, 개업 전 자리 고르는 법과 체크 5가지 (같은 동네에서도 자리가 갈립니다)",
+     "url": "https://blog.naver.com/budongsanis/224521359827",
+     "ok": true,
+     "reason": "",
+     "chars": 4247,
+     "imgs": 10,
+     "disc": false,
+     "likes": 2,
+     "comments": 2,
+     "shares": 1,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-17 18:30",
      "title": "피클 AI 사용법 | 전화 대신 걸어주는 AI 비서, 가입부터 활용 4가지 📞 (AI 비서 완전정복 1편)",
      "url": "https://www.youtube.com/watch?v=C0JCCQxykn0",
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 3,
+     "views": 52,
      "ok0": true,
      "why0": ""
     },
@@ -232,7 +323,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 60,
+     "views": 70,
      "ok0": true,
      "why0": ""
     },
@@ -244,7 +335,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 933,
+     "views": 1005,
      "ok0": true,
      "why0": ""
     },
@@ -258,7 +349,7 @@ const DATA = {
      "chars": 4516,
      "imgs": 10,
      "disc": false,
-     "likes": 1,
+     "likes": 2,
      "comments": 0,
      "shares": 0,
      "ok0": true,
@@ -300,7 +391,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1086,
+     "views": 1100,
      "ok0": true,
      "why0": ""
     },
@@ -323,12 +414,12 @@ const DATA = {
     {
      "ch": "yt",
      "date": "2026-12-15 18:30",
-     "title": "50·60대 코딩 몰라도 말로 앱 만들기 📱 | 무료 AI 클로드 사용법 (AI 왕초보 탈출 2편)",
+     "title": "클로드 사용법 l 코딩 몰라도 말로 앱 만들기",
      "url": "https://www.youtube.com/watch?v=qCePhH0jSyU",
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 6,
+     "views": 13,
      "ok0": true,
      "why0": ""
     },
@@ -356,7 +447,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1173,
+     "views": 1235,
      "ok0": true,
      "why0": ""
     },
@@ -398,11 +489,11 @@ const DATA = {
     "blog": {
      "name": "부동산이즈 프랜차이즈",
      "neighbors": 6,
-     "visitorsTotal": 166
+     "visitorsTotal": 190
     },
     "yt": {
-     "subs": 11,
-     "subsText": "11"
+     "subs": 19,
+     "subsText": "19"
     }
    },
    "visitors": [],
@@ -455,9 +546,16 @@ const DATA = {
      166,
      11,
      3416
+    ],
+    [
+     "2026-12-19",
+     6,
+     190,
+     19,
+     3966
     ]
    ],
-   "checked": "2026-12-18 00:15"
+   "checked": "2026-12-19 00:14"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -469,7 +567,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비",
      "neighbors": 583,
-     "visitorsTotal": 121130
+     "visitorsTotal": 121139
     },
     "yt": {
      "subs": 2,
@@ -526,16 +624,23 @@ const DATA = {
      121130,
      2,
      0
+    ],
+    [
+     "2026-12-19",
+     583,
+     121139,
+     2,
+     0
     ]
    ],
-   "checked": "2026-12-18 00:15"
+   "checked": "2026-12-19 00:14"
   }
  },
  "team": {
   "crews": 3,
-  "posts": 11,
-  "rate": 58,
+  "posts": 14,
+  "rate": 68,
   "donated": 0
  },
- "updated": "2026-12-18 00:15"
+ "updated": "2026-12-19 00:14"
 };
