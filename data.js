@@ -13,13 +13,49 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-19 18:30",
+     "title": "공인중개사 메타 뮤즈 활용법 | 야근하지 말고 AI 비서에게 맡기세요 📄 (중개사 AI 활용 2편)",
+     "url": "https://www.youtube.com/watch?v=Pqt4UTLFiZ8",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "영상",
+     "views": 168,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-19 18:30",
+     "title": "왜 나의 중개사무소에 손님이 와야 할까요?_ #중개실무 #부동산중개실무 #네오비",
+     "url": "https://www.youtube.com/shorts/tLF5MaY7hrY",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "쇼츠",
+     "views": 213,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-19 10:00",
+     "title": "공인중개사 피클AI 활용 | 구청·세무서 ARS 대기, AI 비서가 대신 기다립니다 📞 (중개사 AI 활용)",
+     "url": "https://www.youtube.com/shorts/l4OccwFxb3E",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 209,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-18 18:30",
      "title": "1·2심 다 이겼던 중개사가 대법원에서 무너진 이유! 다가구 중개 소송 피하는 4단계 실무 프로세스_ #중개실무 #부동산중개실무 #네오비",
      "url": "https://www.youtube.com/watch?v=cccZjMVqLLg",
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 1931,
+     "views": 7361,
      "ok0": true,
      "why0": ""
     },
@@ -31,7 +67,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 725,
+     "views": 880,
      "ok0": true,
      "why0": ""
     },
@@ -43,7 +79,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 2318,
+     "views": 2762,
      "ok0": true,
      "why0": ""
     },
@@ -55,7 +91,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 7653,
+     "views": 7967,
      "ok0": true,
      "why0": ""
     },
@@ -67,7 +103,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 269,
+     "views": 294,
      "ok0": true,
      "why0": ""
     },
@@ -79,7 +115,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1462,
+     "views": 1542,
      "ok0": true,
      "why0": ""
     },
@@ -91,7 +127,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 302,
+     "views": 320,
      "ok0": true,
      "why0": ""
     },
@@ -103,7 +139,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 12230,
+     "views": 12528,
      "ok0": true,
      "why0": ""
     }
@@ -113,7 +149,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비, 행복한 중개업으로 해피머니 만들기",
      "neighbors": 850,
-     "visitorsTotal": 61829
+     "visitorsTotal": 61833
     },
     "yt": {
      "subs": 61000,
@@ -167,7 +203,7 @@ const DATA = {
     ],
     [
      "2026-12-19",
-     0
+     4
     ]
    ],
    "history": [
@@ -223,12 +259,12 @@ const DATA = {
     [
      "2026-12-19",
      850,
-     61829,
+     61833,
      61000,
-     26890
+     34244
     ]
    ],
-   "checked": "2026-12-19 00:14"
+   "checked": "2026-12-19 23:58"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -237,13 +273,37 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-19 18:30",
+     "title": "메타뮤즈 사용법 | 숙소 비교 시켰더니 PDF·카드뉴스까지 뚝딱 🏨 (AI 비서 완전정복)",
+     "url": "https://www.youtube.com/shorts/MvQC_z3Sni8",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "쇼츠",
+     "views": 4,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-19 12:00",
+     "title": "피클AI 사용법 | 병원 ARS 대기, AI가 대신 전화 겁니다 📞 (AI 비서 완전정복)",
+     "url": "https://www.youtube.com/shorts/0IdAjd5xjLw",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 95,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-18 18:30",
      "title": "메타 뮤즈 AI 사용법 | 설치만 하고 끄셨나요? 쇼핑·여행까지 맡기는 AI 비서 🛒 (AI 비서 완전정복 2편)",
      "url": "https://www.youtube.com/watch?v=4fzCK9btn-E",
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 0,
+     "views": 4,
      "ok0": true,
      "why0": ""
     },
@@ -255,7 +315,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 232,
+     "views": 349,
      "ok0": true,
      "why0": ""
     },
@@ -267,7 +327,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 104,
+     "views": 272,
      "ok0": true,
      "why0": ""
     },
@@ -311,7 +371,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 52,
+     "views": 85,
      "ok0": true,
      "why0": ""
     },
@@ -335,7 +395,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1005,
+     "views": 1006,
      "ok0": true,
      "why0": ""
     },
@@ -391,7 +451,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1100,
+     "views": 1113,
      "ok0": true,
      "why0": ""
     },
@@ -419,7 +479,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 13,
+     "views": 16,
      "ok0": true,
      "why0": ""
     },
@@ -447,7 +507,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1235,
+     "views": 1249,
      "ok0": true,
      "why0": ""
     },
@@ -489,7 +549,7 @@ const DATA = {
     "blog": {
      "name": "부동산이즈 프랜차이즈",
      "neighbors": 6,
-     "visitorsTotal": 190
+     "visitorsTotal": 203
     },
     "yt": {
      "subs": 19,
@@ -550,12 +610,12 @@ const DATA = {
     [
      "2026-12-19",
      6,
-     190,
+     203,
      19,
-     3966
+     4418
     ]
    ],
-   "checked": "2026-12-19 00:14"
+   "checked": "2026-12-19 23:58"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -567,7 +627,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비",
      "neighbors": 583,
-     "visitorsTotal": 121139
+     "visitorsTotal": 121143
     },
     "yt": {
      "subs": 2,
@@ -628,19 +688,19 @@ const DATA = {
     [
      "2026-12-19",
      583,
-     121139,
+     121143,
      2,
      0
     ]
    ],
-   "checked": "2026-12-19 00:14"
+   "checked": "2026-12-19 23:58"
   }
  },
  "team": {
   "crews": 3,
-  "posts": 14,
+  "posts": 16,
   "rate": 68,
   "donated": 0
  },
- "updated": "2026-12-19 00:14"
+ "updated": "2026-12-19 23:58"
 };
