@@ -19,7 +19,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 317,
+     "views": 1094,
      "ok0": true,
      "why0": ""
     },
@@ -31,7 +31,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 389,
+     "views": 739,
      "ok0": true,
      "why0": ""
     },
@@ -43,7 +43,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 552,
+     "views": 616,
      "ok0": true,
      "why0": ""
     },
@@ -55,7 +55,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 704,
+     "views": 898,
      "ok0": true,
      "why0": ""
     },
@@ -67,7 +67,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 464,
+     "views": 540,
      "ok0": true,
      "why0": ""
     },
@@ -79,7 +79,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 8317,
+     "views": 8503,
      "ok0": true,
      "why0": ""
     },
@@ -91,7 +91,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1010,
+     "views": 1060,
      "ok0": true,
      "why0": ""
     },
@@ -103,7 +103,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 3057,
+     "views": 3171,
      "ok0": true,
      "why0": ""
     },
@@ -115,7 +115,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 8129,
+     "views": 8178,
      "ok0": true,
      "why0": ""
     },
@@ -127,7 +127,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 303,
+     "views": 312,
      "ok0": true,
      "why0": ""
     },
@@ -139,7 +139,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1567,
+     "views": 1571,
      "ok0": true,
      "why0": ""
     },
@@ -151,7 +151,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 338,
+     "views": 340,
      "ok0": true,
      "why0": ""
     },
@@ -163,7 +163,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 12617,
+     "views": 12664,
      "ok0": true,
      "why0": ""
     }
@@ -300,10 +300,10 @@ const DATA = {
      850,
      61836,
      61000,
-     37764
+     39686
     ]
    ],
-   "checked": "2026-12-21 00:13"
+   "checked": "2026-12-21 06:43"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -318,7 +318,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 16,
+     "views": 18,
      "ok0": true,
      "why0": ""
     },
@@ -330,7 +330,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 15,
+     "views": 19,
      "ok0": true,
      "why0": ""
     },
@@ -342,7 +342,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 158,
+     "views": 160,
      "ok0": true,
      "why0": ""
     },
@@ -422,7 +422,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 103,
+     "views": 117,
      "ok0": true,
      "why0": ""
     },
@@ -474,7 +474,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 157,
+     "views": 158,
      "ok0": true,
      "why0": ""
     },
@@ -530,7 +530,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 23,
+     "views": 26,
      "ok0": true,
      "why0": ""
     },
@@ -670,10 +670,10 @@ const DATA = {
      6,
      211,
      19,
-     4543
+     4569
     ]
    ],
-   "checked": "2026-12-21 00:13"
+   "checked": "2026-12-21 06:43"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -685,7 +685,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비",
      "neighbors": 583,
-     "visitorsTotal": 121148
+     "visitorsTotal": 121149
     },
     "yt": {
      "subs": 2,
@@ -753,12 +753,12 @@ const DATA = {
     [
      "2026-12-21",
      583,
-     121148,
+     121149,
      2,
      0
     ]
    ],
-   "checked": "2026-12-21 00:13"
+   "checked": "2026-12-21 06:43"
   }
  },
  "team": {
@@ -767,5 +767,5 @@ const DATA = {
   "rate": 0,
   "donated": 30000
  },
- "updated": "2026-12-21 00:13"
+ "updated": "2026-12-21 06:43"
 };
