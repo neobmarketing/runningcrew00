@@ -13,13 +13,37 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-21 18:30",
+     "title": "부동산 신규 창업 vs 인수 창업, 장단점은?_ #중개실무 #부동산중개실무 #네오비",
+     "url": "https://www.youtube.com/shorts/x8zJ2Uv1Fpk",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 206,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-21 18:30",
+     "title": "🤖 네이버 광고 보내기 전, AI가 틀린 칸부터 찾아 줍니다 | 12월 3주차 부동산이지 업데이트",
+     "url": "https://www.youtube.com/watch?v=aXV-5wolF70",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "영상",
+     "views": 66,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-20 18:30",
      "title": "권리금 싸다고 그냥 인수하지 마세요! 부동산 창업 전 발품 팔아야 하는 이유_ #중개실무 #부동산중개실무 #네오비",
      "url": "https://www.youtube.com/watch?v=m03AB6HW_eo",
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 1094,
+     "views": 1952,
      "ok0": true,
      "why0": ""
     },
@@ -31,7 +55,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 739,
+     "views": 851,
      "ok0": true,
      "why0": ""
     },
@@ -43,7 +67,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 616,
+     "views": 788,
      "ok0": true,
      "why0": ""
     },
@@ -55,7 +79,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 898,
+     "views": 1025,
      "ok0": true,
      "why0": ""
     },
@@ -67,7 +91,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 540,
+     "views": 616,
      "ok0": true,
      "why0": ""
     },
@@ -79,7 +103,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 8503,
+     "views": 8987,
      "ok0": true,
      "why0": ""
     },
@@ -91,7 +115,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1060,
+     "views": 1170,
      "ok0": true,
      "why0": ""
     },
@@ -103,7 +127,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 3171,
+     "views": 3287,
      "ok0": true,
      "why0": ""
     },
@@ -115,7 +139,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 8178,
+     "views": 8309,
      "ok0": true,
      "why0": ""
     },
@@ -127,7 +151,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 312,
+     "views": 319,
      "ok0": true,
      "why0": ""
     },
@@ -139,7 +163,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1571,
+     "views": 1602,
      "ok0": true,
      "why0": ""
     },
@@ -151,7 +175,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 340,
+     "views": 349,
      "ok0": true,
      "why0": ""
     },
@@ -163,7 +187,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 12664,
+     "views": 12731,
      "ok0": true,
      "why0": ""
     }
@@ -173,7 +197,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비, 행복한 중개업으로 해피머니 만들기",
      "neighbors": 850,
-     "visitorsTotal": 61836
+     "visitorsTotal": 61844
     },
     "yt": {
      "subs": 61000,
@@ -235,6 +259,10 @@ const DATA = {
     ],
     [
      "2026-12-21",
+     8
+    ],
+    [
+     "2026-12-22",
      0
     ]
    ],
@@ -301,9 +329,16 @@ const DATA = {
      61836,
      61000,
      39686
+    ],
+    [
+     "2026-12-22",
+     850,
+     61844,
+     61000,
+     42258
     ]
    ],
-   "checked": "2026-12-21 06:43"
+   "checked": "2026-12-22 00:17"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -312,13 +347,69 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-21 18:30",
+     "title": "메타뮤즈 사용법 | 항공권 20만 원 아래로 떨어지면 알려 주는 AI 비서 ✈️ (AI 비서 완전정복)",
+     "url": "https://www.youtube.com/shorts/T7pg8D1ARvA",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "쇼츠",
+     "views": 34,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "blog",
+     "date": "2026-12-21 15:52",
+     "title": "경기 지역 집값 상승, 지금 손님께 어떻게 안내할까요?",
+     "url": "https://blog.naver.com/budongsanis/224525207827",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "chars": 2656,
+     "imgs": 9,
+     "disc": false,
+     "likes": 0,
+     "comments": 0,
+     "shares": 1,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-21 14:36",
+     "title": "아파트 이름 뜻 🏢 메트로·리버뷰·에듀, 이름만 봐도 입지가 보인다?",
+     "url": "https://www.youtube.com/shorts/cl4V_73WZf4",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 235,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "blog",
+     "date": "2026-12-21 10:49",
+     "title": "공인중개사 자격증 발급, 우편으로 받은 이번 주에 무엇부터 할까요?",
+     "url": "https://blog.naver.com/budongsanis/224524778110",
+     "ok": true,
+     "reason": "",
+     "chars": 3992,
+     "imgs": 8,
+     "disc": false,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-20 18:30",
      "title": "피클AI 사용법 | 메일함 뒤져서 새는 구독료 찾아 주는 AI 비서 💸 (AI 비서 완전정복)",
      "url": "https://www.youtube.com/shorts/U5L_nq4iyaM",
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 18,
+     "views": 25,
      "ok0": true,
      "why0": ""
     },
@@ -330,7 +421,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 19,
+     "views": 21,
      "ok0": true,
      "why0": ""
     },
@@ -342,7 +433,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 160,
+     "views": 168,
      "ok0": true,
      "why0": ""
     },
@@ -354,7 +445,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 4,
+     "views": 5,
      "ok0": true,
      "why0": ""
     },
@@ -366,7 +457,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 351,
+     "views": 352,
      "ok0": true,
      "why0": ""
     },
@@ -378,7 +469,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 274,
+     "views": 275,
      "ok0": true,
      "why0": ""
     },
@@ -422,7 +513,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 117,
+     "views": 131,
      "ok0": true,
      "why0": ""
     },
@@ -502,7 +593,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1118,
+     "views": 1119,
      "ok0": true,
      "why0": ""
     },
@@ -530,7 +621,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 26,
+     "views": 32,
      "ok0": true,
      "why0": ""
     },
@@ -558,7 +649,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1252,
+     "views": 1253,
      "ok0": true,
      "why0": ""
     },
@@ -600,11 +691,11 @@ const DATA = {
     "blog": {
      "name": "부동산이즈 프랜차이즈",
      "neighbors": 6,
-     "visitorsTotal": 211
+     "visitorsTotal": 247
     },
     "yt": {
-     "subs": 19,
-     "subsText": "19"
+     "subs": 20,
+     "subsText": "20"
     }
    },
    "visitors": [],
@@ -671,9 +762,16 @@ const DATA = {
      211,
      19,
      4569
+    ],
+    [
+     "2026-12-22",
+     6,
+     247,
+     20,
+     4880
     ]
    ],
-   "checked": "2026-12-21 06:43"
+   "checked": "2026-12-22 00:17"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -685,7 +783,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비",
      "neighbors": 583,
-     "visitorsTotal": 121149
+     "visitorsTotal": 121154
     },
     "yt": {
      "subs": 2,
@@ -756,16 +854,23 @@ const DATA = {
      121149,
      2,
      0
+    ],
+    [
+     "2026-12-22",
+     583,
+     121154,
+     2,
+     0
     ]
    ],
-   "checked": "2026-12-21 06:43"
+   "checked": "2026-12-22 00:17"
   }
  },
  "team": {
   "crews": 3,
-  "posts": 18,
-  "rate": 0,
+  "posts": 21,
+  "rate": 16,
   "donated": 30000
  },
- "updated": "2026-12-21 06:43"
+ "updated": "2026-12-22 00:17"
 };
