@@ -13,13 +13,49 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-30 18:30",
+     "title": "토지거래허가 후 계약 해제, 중개보수 20% vs 70%로 갈린 결정적 이유 _ #중개실무 #부동산중개실무 #네오비",
+     "url": "https://www.youtube.com/watch?v=5Fw4ZrUerVk",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "영상",
+     "views": 1411,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-30 11:00",
+     "title": "집주인·손님 카톡, 「보내」 한마디로 답장 끝 💬 공인중개사 카톡 자동답장",
+     "url": "https://www.youtube.com/shorts/N8wOFyliByA",
+     "ok": false,
+     "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
+     "kind": "쇼츠",
+     "views": 366,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
+     "date": "2026-12-30 10:00",
+     "title": "공인중개사 카톡 자동답장 어떻게 하나요? | 집주인·손님 답장, AI 비서가 대신 보냅니다 🏠💬 클로드 코드 (나만의 AI 사무실 2편)",
+     "url": "https://www.youtube.com/watch?v=Aqy_KFm0Iyw",
+     "ok": true,
+     "reason": "",
+     "kind": "영상",
+     "views": 658,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-29 18:30",
      "title": "🤖 내 매물이 AI에 떴다! 구글·제미나이에 물어본 결과 | 부동산이지",
      "url": "https://www.youtube.com/shorts/8W14c2Ssq_M",
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 80,
+     "views": 224,
      "ok0": true,
      "why0": ""
     },
@@ -31,7 +67,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 2419,
+     "views": 10482,
      "ok0": true,
      "why0": ""
     },
@@ -43,7 +79,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 247,
+     "views": 348,
      "ok0": true,
      "why0": ""
     },
@@ -55,7 +91,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 7362,
+     "views": 8896,
      "ok0": true,
      "why0": ""
     },
@@ -67,7 +103,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 259,
+     "views": 281,
      "ok0": true,
      "why0": ""
     },
@@ -79,7 +115,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 2223,
+     "views": 2492,
      "ok0": true,
      "why0": ""
     },
@@ -91,7 +127,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 207,
+     "views": 213,
      "ok0": true,
      "why0": ""
     },
@@ -103,7 +139,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 938,
+     "views": 951,
      "ok0": true,
      "why0": ""
     },
@@ -115,7 +151,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 430,
+     "views": 464,
      "ok0": true,
      "why0": ""
     },
@@ -127,7 +163,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 254,
+     "views": 258,
      "ok0": true,
      "why0": ""
     },
@@ -139,7 +175,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "영상",
-     "views": 10374,
+     "views": 10742,
      "ok0": true,
      "why0": ""
     },
@@ -151,7 +187,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 90,
+     "views": 92,
      "ok0": true,
      "why0": ""
     },
@@ -437,7 +473,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비, 행복한 중개업으로 해피머니 만들기",
      "neighbors": 850,
-     "visitorsTotal": 61895
+     "visitorsTotal": 61900
     },
     "yt": {
      "subs": 61100,
@@ -535,6 +571,10 @@ const DATA = {
     ],
     [
      "2026-12-30",
+     5
+    ],
+    [
+     "2026-12-31",
      0
     ]
    ],
@@ -657,9 +697,16 @@ const DATA = {
      61895,
      61100,
      79601
+    ],
+    [
+     "2026-12-31",
+     850,
+     61900,
+     61100,
+     92596
     ]
    ],
-   "checked": "2026-12-30 00:19"
+   "checked": "2026-12-31 00:17"
   },
   "229406": {
    "blogId": "budongsanis",
@@ -668,13 +715,41 @@ const DATA = {
    "items": [
     {
      "ch": "yt",
+     "date": "2026-12-30 16:07",
+     "title": "집 살 때 자금조달계획서만? 이제 사실상 현금거래 불가능, 꼭 챙길 4가지 🏠",
+     "url": "https://www.youtube.com/shorts/lhxz4esZlm8",
+     "ok": true,
+     "reason": "",
+     "kind": "쇼츠",
+     "views": 1009,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "blog",
+     "date": "2026-12-30 10:46",
+     "title": "상가임대차보호법, 10년 갱신과 5% 인상은 어떻게 적용되나요?",
+     "url": "https://blog.naver.com/budongsanis/224536399358",
+     "ok": true,
+     "reason": "",
+     "chars": 5635,
+     "imgs": 8,
+     "disc": false,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "ok0": true,
+     "why0": ""
+    },
+    {
+     "ch": "yt",
      "date": "2026-12-29 18:45",
      "title": "퇴근 후 온 카톡, 클로드 AI가 내 말투로 대신 답장 💬 카톡 자동답장",
      "url": "https://www.youtube.com/shorts/wPPIMtxLx10",
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 529,
+     "views": 1102,
      "ok0": true,
      "why0": ""
     },
@@ -686,7 +761,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 5,
+     "views": 85,
      "ok0": true,
      "why0": ""
     },
@@ -698,7 +773,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 951,
+     "views": 1142,
      "ok0": true,
      "why0": ""
     },
@@ -726,7 +801,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 1243,
+     "views": 1250,
      "ok0": true,
      "why0": ""
     },
@@ -754,7 +829,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 26,
+     "views": 29,
      "ok0": true,
      "why0": ""
     },
@@ -766,7 +841,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "영상",
-     "views": 142,
+     "views": 145,
      "ok0": true,
      "why0": ""
     },
@@ -790,7 +865,7 @@ const DATA = {
      "ok": false,
      "reason": "같은 날 이미 1개 인정됨 (채널별 하루 1개만 인정)",
      "kind": "쇼츠",
-     "views": 15,
+     "views": 17,
      "ok0": true,
      "why0": ""
     },
@@ -802,7 +877,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 3246,
+     "views": 3250,
      "ok0": true,
      "why0": ""
     },
@@ -902,7 +977,7 @@ const DATA = {
      "ok": true,
      "reason": "",
      "kind": "쇼츠",
-     "views": 30,
+     "views": 32,
      "ok0": true,
      "why0": ""
     },
@@ -1268,11 +1343,11 @@ const DATA = {
     "blog": {
      "name": "부동산이즈 프랜차이즈",
      "neighbors": 6,
-     "visitorsTotal": 473
+     "visitorsTotal": 496
     },
     "yt": {
-     "subs": 118,
-     "subsText": "118"
+     "subs": 129,
+     "subsText": "129"
     }
    },
    "visitors": [],
@@ -1395,9 +1470,16 @@ const DATA = {
      473,
      118,
      12808
+    ],
+    [
+     "2026-12-31",
+     6,
+     496,
+     129,
+     14682
     ]
    ],
-   "checked": "2026-12-30 00:19"
+   "checked": "2026-12-31 00:17"
   },
   "ef5609": {
    "blogId": "activovida",
@@ -1409,7 +1491,7 @@ const DATA = {
     "blog": {
      "name": "★ 네오비",
      "neighbors": 583,
-     "visitorsTotal": 121203
+     "visitorsTotal": 121208
     },
     "yt": {
      "subs": 2,
@@ -1536,16 +1618,23 @@ const DATA = {
      121203,
      2,
      0
+    ],
+    [
+     "2026-12-31",
+     583,
+     121208,
+     2,
+     0
     ]
    ],
-   "checked": "2026-12-30 00:19"
+   "checked": "2026-12-31 00:17"
   }
  },
  "team": {
   "crews": 3,
-  "posts": 41,
-  "rate": 32,
+  "posts": 44,
+  "rate": 47,
   "donated": 65000
  },
- "updated": "2026-12-30 00:19"
+ "updated": "2026-12-31 00:17"
 };
